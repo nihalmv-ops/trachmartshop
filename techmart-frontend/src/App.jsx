@@ -13,6 +13,8 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import EditProfile from "./pages/EditProfile";
 import Wishlist from "./pages/Wishlist";
+import AIAssistant from "./components/AIAssistant";
+import Compare from "./pages/Compare";
 
 function NotFound() {
   return (
@@ -42,11 +44,14 @@ export default function App() {
             <Route path="/register" element={<Register />} />
             
             
+            
 
             <Route path="/login" element={<Login />} />
             <Route path="/profile/edit"element={<EditProfile />}/>
+            <Route path="/compare" element={<Compare />} />
           </Routes>
         </main>
+        <AIAssistant />
         <Footer />
       </div>
     </CartProvider>

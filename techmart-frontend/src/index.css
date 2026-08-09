@@ -186,3 +186,14 @@ select:focus-visible {
   border-color: #2CCB7F;
   color: #2CCB7F;
 }
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}

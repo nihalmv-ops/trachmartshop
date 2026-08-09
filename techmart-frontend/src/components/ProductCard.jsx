@@ -3,45 +3,90 @@ import { useRef, useEffect, useState } from "react";
 import {
   ShoppingCart,
   Heart,
+  GitCompare,
 } from "lucide-react";
 
 import RatingStars from "./RatingStars";
 import SpecStrip from "./SpecStrip";
-import { formatINR, discountPercent } from "../utils/format";
+
+import {
+  formatINR,
+  discountPercent,
+} from "../utils/format";
+
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
+import { useCompare } from "../context/CompareContext";
 
 export default function ProductCard({
   product,
   activeVideo: externalActiveVideo,
   setActiveVideo: externalSetActiveVideo,
 }) {
+  /* =========================
+     CART
+  ========================= */
+
   const { addItem } = useCart();
+
+  /* =========================
+     WISHLIST
+  ========================= */
 
   const {
     items: wishlistItems,
     toggleWishlist,
   } = useWishlist();
 
+  /* =========================
+     COMPARE
+  ========================= */
+
+  const {
+    addToCompare,
+    removeFromCompare,
+    isInCompare,
+    count: compareCount,
+  } = useCompare();
+
+  /* =========================
+     PRODUCT
+  ========================= */
+
   const discount = discountPercent(
     product.price,
     product.oldPrice
   );
 
-  const [internalActiveVideo, internalSetActiveVideo] =
-    useState(null);
+  /* =========================
+     VIDEO STATE
+  ========================= */
+
+  const [
+    internalActiveVideo,
+    internalSetActiveVideo,
+  ] = useState(null);
 
   const activeVideo =
     externalActiveVideo ?? internalActiveVideo;
 
   const setActiveVideo =
-    externalSetActiveVideo ?? internalSetActiveVideo;
+    externalSetActiveVideo ??
+    internalSetActiveVideo;
 
   const videoRef = useRef(null);
+
+  /* =========================
+     WISHLIST STATUS
+  ========================= */
 
   const isWishlisted = wishlistItems.some(
     (item) => item.id === product.id
   );
+
+  /* =========================
+     VIDEO PLAY / STOP
+  ========================= */
 
   useEffect(() => {
     const video = videoRef.current;
@@ -62,19 +107,31 @@ export default function ProductCard({
     }
   }, [activeVideo, product.id]);
 
+  /* =========================
+     PLAY VIDEO
+  ========================= */
+
   const playVideo = (e) => {
     e.preventDefault();
     e.stopPropagation();
 
-    if (activeVideo === product.id) return;
+    if (activeVideo === product.id) {
+      return;
+    }
 
-    document.querySelectorAll("video").forEach((v) => {
-      v.pause();
-      v.currentTime = 0;
-    });
+    document
+      .querySelectorAll("video")
+      .forEach((video) => {
+        video.pause();
+        video.currentTime = 0;
+      });
 
     setActiveVideo(product.id);
   };
+
+  /* =========================
+     WISHLIST
+  ========================= */
 
   const handleWishlist = (e) => {
     e.preventDefault();
@@ -83,10 +140,46 @@ export default function ProductCard({
     toggleWishlist(product);
   };
 
+  /* =========================
+     COMPARE
+  ========================= */
+
+  const handleCompare = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    /* Already selected → remove */
+    if (isInCompare(product.id)) {
+      removeFromCompare(product.id);
+      return;
+    }
+
+    /* Maximum 3 products */
+    if (compareCount >= 3) {
+      return;
+    }
+
+    /* Add product */
+    addToCompare(product);
+  };
+
+  /* =========================
+     CART
+  ========================= */
+
+  const handleCart = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    addItem(product, 1);
+  };
+
   return (
     <div className="group relative bg-surface border border-border rounded-2xl overflow-hidden hover:border-accent/50 transition-colors duration-300 shadow-card flex flex-col">
 
-      {/* Product Image / Video */}
+      {/* =========================================
+          PRODUCT IMAGE / VIDEO
+      ========================================== */}
 
       <Link
         to={`/product/${product.id}`}
@@ -96,6 +189,8 @@ export default function ProductCard({
           className="relative aspect-square overflow-hidden bg-surface-light"
           onClick={playVideo}
         >
+
+          {/* Product Image */}
 
           <img
             src={product.image}
@@ -107,6 +202,8 @@ export default function ProductCard({
                 : "opacity-100 group-hover:scale-105"
             }`}
           />
+
+          {/* Product Video */}
 
           <video
             ref={videoRef}
@@ -123,9 +220,11 @@ export default function ProductCard({
             }`}
           />
 
-          {/* Discount / New */}
+          {/* =====================================
+              DISCOUNT / NEW
+          ====================================== */}
 
-          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+          <div className="absolute top-3 left-3 z-20 flex flex-col gap-1.5">
 
             {discount > 0 && (
               <span className="bg-sale text-base text-[11px] font-bold font-mono px-2 py-1 rounded">
@@ -141,66 +240,89 @@ export default function ProductCard({
 
           </div>
 
-          {/* Wishlist */}
+          {/* =====================================
+              WISHLIST BUTTON
+          ====================================== */}
 
-         <button
-  type="button"
-  onClick={(e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleWishlist(product);
-  }}
-  aria-label={
-    isWishlisted
-      ? `Remove ${product.name} from wishlist`
-      : `Add ${product.name} to wishlist`
-  }
-  className={`absolute top-3 right-3 z-30 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md border transition-all duration-300 ${
-    isWishlisted
-      ? "bg-red-500 border-red-500 text-white"
-      : "bg-black/60 border-white/20 text-white hover:bg-red-500 hover:border-red-500"
-  }`}
->
-  <Heart
-    size={19}
-    fill={isWishlisted ? "currentColor" : "none"}
-  />
-</button>
+          <button
+            type="button"
+            onClick={handleWishlist}
+            aria-label={
+              isWishlisted
+                ? `Remove ${product.name} from wishlist`
+                : `Add ${product.name} to wishlist`
+            }
+            title={
+              isWishlisted
+                ? "Remove from wishlist"
+                : "Add to wishlist"
+            }
+            className={`absolute top-3 right-3 z-30 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md border transition-all duration-300 ${
+              isWishlisted
+                ? "bg-red-500 border-red-500 text-white"
+                : "bg-black/60 border-white/20 text-white hover:bg-red-500 hover:border-red-500"
+            }`}
+          >
+            <Heart
+              size={19}
+              fill={
+                isWishlisted
+                  ? "currentColor"
+                  : "none"
+              }
+            />
+          </button>
 
         </div>
       </Link>
 
-      {/* Product Details */}
+      {/* =========================================
+          PRODUCT DETAILS
+      ========================================== */}
 
       <div className="p-4 flex flex-col gap-2 flex-1">
+
+        {/* Brand */}
 
         <p className="text-xs text-ink-faint uppercase tracking-wide font-mono">
           {product.brand}
         </p>
 
-        <Link to={`/product/${product.id}`}>
+        {/* Product Name */}
 
+        <Link
+          to={`/product/${product.id}`}
+        >
           <h3 className="font-display font-semibold text-ink leading-snug hover:text-accent transition-colors">
             {product.name}
           </h3>
-
         </Link>
+
+        {/* Rating */}
 
         <RatingStars
           rating={product.rating}
           reviews={product.reviews}
         />
 
+        {/* Specifications */}
+
         <SpecStrip
           specs={{
-            ram: product.specs.ram,
-            storage: product.specs.storage,
-            battery: product.specs.battery,
+            ram: product.specs?.ram,
+            storage: product.specs?.storage,
+            battery: product.specs?.battery,
           }}
           compact
         />
 
+        {/* =====================================
+            PRICE + ACTION BUTTONS
+        ====================================== */}
+
         <div className="mt-auto pt-3 flex items-end justify-between gap-2">
+
+          {/* Price */}
 
           <div>
 
@@ -220,16 +342,64 @@ export default function ProductCard({
 
           </div>
 
-          {/* Cart Button */}
+          {/* =====================================
+              ACTION BUTTONS
+          ====================================== */}
 
-          <button
-            type="button"
-            onClick={() => addItem(product, 1)}
-            aria-label={`Add ${product.name} to cart`}
-            className="shrink-0 bg-accent/10 hover:bg-accent text-accent hover:text-base border border-accent/30 hover:border-accent rounded-lg p-2.5 transition-colors duration-200"
-          >
-            <ShoppingCart size={18} />
-          </button>
+          <div className="flex items-center gap-2">
+
+            {/* =================================
+                COMPARE
+            ================================= */}
+
+            <button
+              type="button"
+              onClick={handleCompare}
+              disabled={
+                !isInCompare(product.id) &&
+                compareCount >= 3
+              }
+              aria-label={
+                isInCompare(product.id)
+                  ? `Remove ${product.name} from comparison`
+                  : `Compare ${product.name}`
+              }
+              title={
+                isInCompare(product.id)
+                  ? "Remove from comparison"
+                  : compareCount >= 3
+                  ? "Maximum 3 products"
+                  : "Add to comparison"
+              }
+              className={`shrink-0 rounded-lg p-2.5 border transition-all duration-200 ${
+                isInCompare(product.id)
+                  ? "bg-accent text-base border-accent"
+                  : "bg-accent/10 text-accent border-accent/30 hover:bg-accent hover:text-base"
+              } ${
+                !isInCompare(product.id) &&
+                compareCount >= 3
+                  ? "opacity-40 cursor-not-allowed"
+                  : ""
+              }`}
+            >
+              <GitCompare size={18} />
+            </button>
+
+            {/* =================================
+                CART
+            ================================= */}
+
+            <button
+              type="button"
+              onClick={handleCart}
+              aria-label={`Add ${product.name} to cart`}
+              title="Add to cart"
+              className="shrink-0 bg-accent/10 hover:bg-accent text-accent hover:text-base border border-accent/30 hover:border-accent rounded-lg p-2.5 transition-colors duration-200"
+            >
+              <ShoppingCart size={18} />
+            </button>
+
+          </div>
 
         </div>
 

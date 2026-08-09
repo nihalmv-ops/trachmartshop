@@ -1,6 +1,15 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
+import toast from "react-hot-toast";
 
 const CartContext = createContext(null);
+
 const STORAGE_KEY = "technest_cart_v1";
 
 export function CartProvider({ children }) {
@@ -15,51 +24,149 @@ export function CartProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(items)
+      );
     } catch {
-      /* storage unavailable, fail silently */
+      // Storage unavailable
     }
   }, [items]);
 
   function addItem(product, qty = 1) {
+    const existing = items.some(
+      (item) => item.id === product.id
+    );
+
     setItems((prev) => {
-      const existing = prev.find((i) => i.id === product.id);
-      if (existing) {
-        return prev.map((i) =>
-          i.id === product.id ? { ...i, qty: i.qty + qty } : i
+      const existingItem = prev.find(
+        (item) => item.id === product.id
+      );
+
+      if (existingItem) {
+        return prev.map((item) =>
+          item.id === product.id
+            ? {
+                ...item,
+                qty: item.qty + qty,
+              }
+            : item
         );
       }
-      return [...prev, { ...product, qty }];
+
+      return [
+        ...prev,
+        {
+          ...product,
+          qty,
+        },
+      ];
     });
+
+    if (existing) {
+      toast.success(
+        `${product.name} quantity updated`,
+        {
+          icon: "🛒",
+          id: `cart-${product.id}`,
+        }
+      );
+    } else {
+      toast.success(
+        `${product.name} added to cart`,
+        {
+          icon: "🛒",
+          id: `cart-${product.id}`,
+        }
+      );
+    }
   }
 
   function removeItem(id) {
-    setItems((prev) => prev.filter((i) => i.id !== id));
+    const product = items.find(
+      (item) => item.id === id
+    );
+
+    setItems((prev) =>
+      prev.filter((item) => item.id !== id)
+    );
+
+    if (product) {
+      toast(
+        `${product.name} removed from cart`,
+        {
+          icon: "🗑️",
+          id: `cart-remove-${id}`,
+        }
+      );
+    }
   }
 
   function updateQty(id, qty) {
     setItems((prev) =>
-      prev.map((i) => (i.id === id ? { ...i, qty: Math.max(1, qty) } : i))
+      prev.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              qty: Math.max(1, qty),
+            }
+          : item
+      )
     );
   }
 
   function clearCart() {
     setItems([]);
+
+    toast("Cart cleared", {
+      icon: "🛒",
+      id: "cart-cleared",
+    });
   }
 
   const totals = useMemo(() => {
-    const count = items.reduce((sum, i) => sum + i.qty, 0);
-    const subtotal = items.reduce((sum, i) => sum + i.qty * i.price, 0);
-    return { count, subtotal };
+    const count = items.reduce(
+      (sum, item) => sum + item.qty,
+      0
+    );
+
+    const subtotal = items.reduce(
+      (sum, item) =>
+        sum + item.qty * item.price,
+      0
+    );
+
+    return {
+      count,
+      subtotal,
+    };
   }, [items]);
 
-  const value = { items, addItem, removeItem, updateQty, clearCart, ...totals };
+  const value = {
+    items,
+    addItem,
+    removeItem,
+    updateQty,
+    clearCart,
+    count: totals.count,
+    subtotal: totals.subtotal,
+  };
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={value}>
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {
   const ctx = useContext(CartContext);
-  if (!ctx) throw new Error("useCart must be used within CartProvider");
+
+  if (!ctx) {
+    throw new Error(
+      "useCart must be used within CartProvider"
+    );
+  }
+
   return ctx;
 }

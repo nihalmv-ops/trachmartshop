@@ -148,18 +148,15 @@ export default function ProductCard({
     e.preventDefault();
     e.stopPropagation();
 
-    /* Already selected → remove */
     if (isInCompare(product.id)) {
       removeFromCompare(product.id);
       return;
     }
 
-    /* Maximum 3 products */
     if (compareCount >= 3) {
       return;
     }
 
-    /* Add product */
     addToCompare(product);
   };
 
@@ -175,21 +172,42 @@ export default function ProductCard({
   };
 
   return (
-    <div className="group relative bg-surface border border-border rounded-2xl overflow-hidden hover:border-accent/50 transition-colors duration-300 shadow-card flex flex-col">
-
+    <div
+      className="
+        group
+        relative
+        w-full
+        min-w-0
+        bg-surface
+        border
+        border-border
+        rounded-2xl
+        overflow-hidden
+        flex
+        flex-col
+        transition-all
+        duration-300
+        hover:border-accent/50
+      "
+    >
       {/* =========================================
           PRODUCT IMAGE / VIDEO
       ========================================== */}
 
       <Link
         to={`/product/${product.id}`}
-        className="block"
+        className="block w-full"
       >
         <div
-          className="relative aspect-square overflow-hidden bg-surface-light"
+          className="
+            relative
+            w-full
+            aspect-square
+            overflow-hidden
+            bg-surface-light
+          "
           onClick={playVideo}
         >
-
           {/* Product Image */}
 
           <img
@@ -205,39 +223,39 @@ export default function ProductCard({
 
           {/* Product Video */}
 
-          <video
-            ref={videoRef}
-            src={product.video}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            controls={false}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
-              activeVideo === product.id
-                ? "opacity-100"
-                : "opacity-0 pointer-events-none"
-            }`}
-          />
+          {product.video && (
+            <video
+              ref={videoRef}
+              src={product.video}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              controls={false}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
+                activeVideo === product.id
+                  ? "opacity-100"
+                  : "opacity-0 pointer-events-none"
+              }`}
+            />
+          )}
 
           {/* =====================================
               DISCOUNT / NEW
           ====================================== */}
 
-          <div className="absolute top-3 left-3 z-20 flex flex-col gap-1.5">
-
+          <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-20 flex flex-col gap-1.5">
             {discount > 0 && (
-              <span className="bg-sale text-base text-[11px] font-bold font-mono px-2 py-1 rounded">
+              <span className="bg-sale text-base text-[10px] sm:text-[11px] font-bold font-mono px-1.5 sm:px-2 py-1 rounded">
                 -{discount}%
               </span>
             )}
 
             {product.tags?.includes("new") && (
-              <span className="bg-accent text-base text-[11px] font-bold px-2 py-1 rounded">
+              <span className="bg-accent text-base text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-1 rounded">
                 NEW
               </span>
             )}
-
           </div>
 
           {/* =====================================
@@ -257,14 +275,35 @@ export default function ProductCard({
                 ? "Remove from wishlist"
                 : "Add to wishlist"
             }
-            className={`absolute top-3 right-3 z-30 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md border transition-all duration-300 ${
-              isWishlisted
-                ? "bg-red-500 border-red-500 text-white"
-                : "bg-black/60 border-white/20 text-white hover:bg-red-500 hover:border-red-500"
-            }`}
+            className={`
+              absolute
+              top-2.5
+              right-2.5
+              sm:top-3
+              sm:right-3
+              z-30
+              w-9
+              h-9
+              sm:w-10
+              sm:h-10
+              rounded-full
+              flex
+              items-center
+              justify-center
+              backdrop-blur-md
+              border
+              transition-all
+              duration-300
+              ${
+                isWishlisted
+                  ? "bg-red-500 border-red-500 text-white"
+                  : "bg-black/60 border-white/20 text-white hover:bg-red-500 hover:border-red-500"
+              }
+            `}
           >
             <Heart
-              size={19}
+              size={18}
+              className="sm:w-[19px] sm:h-[19px]"
               fill={
                 isWishlisted
                   ? "currentColor"
@@ -272,7 +311,6 @@ export default function ProductCard({
               }
             />
           </button>
-
         </div>
       </Link>
 
@@ -280,11 +318,30 @@ export default function ProductCard({
           PRODUCT DETAILS
       ========================================== */}
 
-      <div className="p-4 flex flex-col gap-2 flex-1">
-
+      <div
+        className="
+          p-3
+          sm:p-4
+          flex
+          flex-col
+          gap-2
+          flex-1
+          min-w-0
+        "
+      >
         {/* Brand */}
 
-        <p className="text-xs text-ink-faint uppercase tracking-wide font-mono">
+        <p
+          className="
+            text-[10px]
+            sm:text-xs
+            text-ink-faint
+            uppercase
+            tracking-wide
+            font-mono
+            truncate
+          "
+        >
           {product.brand}
         </p>
 
@@ -292,62 +349,113 @@ export default function ProductCard({
 
         <Link
           to={`/product/${product.id}`}
+          className="min-w-0"
         >
-          <h3 className="font-display font-semibold text-ink leading-snug hover:text-accent transition-colors">
+          <h3
+            className="
+              font-display
+              font-semibold
+              text-ink
+              leading-snug
+              hover:text-accent
+              transition-colors
+              break-words
+              line-clamp-2
+              text-sm
+              sm:text-base
+            "
+          >
             {product.name}
           </h3>
         </Link>
 
         {/* Rating */}
 
-        <RatingStars
-          rating={product.rating}
-          reviews={product.reviews}
-        />
+        <div className="min-w-0 overflow-hidden">
+          <RatingStars
+            rating={product.rating}
+            reviews={product.reviews}
+          />
+        </div>
 
         {/* Specifications */}
 
-        <SpecStrip
-          specs={{
-            ram: product.specs?.ram,
-            storage: product.specs?.storage,
-            battery: product.specs?.battery,
-          }}
-          compact
-        />
+        <div className="w-full min-w-0 overflow-hidden">
+          <SpecStrip
+            specs={{
+              ram: product.specs?.ram,
+              storage: product.specs?.storage,
+              battery: product.specs?.battery,
+            }}
+            compact
+          />
+        </div>
 
         {/* =====================================
             PRICE + ACTION BUTTONS
         ====================================== */}
 
-        <div className="mt-auto pt-3 flex items-end justify-between gap-2">
-
+        <div
+          className="
+            mt-auto
+            pt-3
+            flex
+            flex-col
+            min-[400px]:flex-row
+            min-[400px]:items-end
+            min-[400px]:justify-between
+            gap-3
+            min-w-0
+          "
+        >
           {/* Price */}
 
-          <div>
-
-            <div className="flex items-baseline gap-2">
-
-              <span className="font-display font-bold text-lg text-ink">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline gap-1.5 min-w-0">
+              <span
+                className="
+                  font-display
+                  font-bold
+                  text-base
+                  sm:text-lg
+                  text-ink
+                  whitespace-nowrap
+                "
+              >
                 {formatINR(product.price)}
               </span>
-
             </div>
 
             {product.oldPrice && (
-              <span className="text-xs text-ink-faint line-through font-mono">
+              <span
+                className="
+                  block
+                  text-[10px]
+                  sm:text-xs
+                  text-ink-faint
+                  line-through
+                  font-mono
+                  truncate
+                "
+              >
                 {formatINR(product.oldPrice)}
               </span>
             )}
-
           </div>
 
           {/* =====================================
               ACTION BUTTONS
           ====================================== */}
 
-          <div className="flex items-center gap-2">
-
+          <div
+            className="
+              flex
+              items-center
+              gap-1.5
+              sm:gap-2
+              shrink-0
+            "
+          >
             {/* =================================
                 COMPARE
             ================================= */}
@@ -371,18 +479,31 @@ export default function ProductCard({
                   ? "Maximum 3 products"
                   : "Add to comparison"
               }
-              className={`shrink-0 rounded-lg p-2.5 border transition-all duration-200 ${
-                isInCompare(product.id)
-                  ? "bg-accent text-base border-accent"
-                  : "bg-accent/10 text-accent border-accent/30 hover:bg-accent hover:text-base"
-              } ${
-                !isInCompare(product.id) &&
-                compareCount >= 3
-                  ? "opacity-40 cursor-not-allowed"
-                  : ""
-              }`}
+              className={`
+                shrink-0
+                rounded-lg
+                p-2
+                sm:p-2.5
+                border
+                transition-all
+                duration-200
+                ${
+                  isInCompare(product.id)
+                    ? "bg-accent text-base border-accent"
+                    : "bg-accent/10 text-accent border-accent/30 hover:bg-accent hover:text-base"
+                }
+                ${
+                  !isInCompare(product.id) &&
+                  compareCount >= 3
+                    ? "opacity-40 cursor-not-allowed"
+                    : ""
+                }
+              `}
             >
-              <GitCompare size={18} />
+              <GitCompare
+                size={16}
+                className="sm:w-[18px] sm:h-[18px]"
+              />
             </button>
 
             {/* =================================
@@ -394,17 +515,30 @@ export default function ProductCard({
               onClick={handleCart}
               aria-label={`Add ${product.name} to cart`}
               title="Add to cart"
-              className="shrink-0 bg-accent/10 hover:bg-accent text-accent hover:text-base border border-accent/30 hover:border-accent rounded-lg p-2.5 transition-colors duration-200"
+              className="
+                shrink-0
+                rounded-lg
+                p-2
+                sm:p-2.5
+                bg-accent/10
+                hover:bg-accent
+                text-accent
+                hover:text-base
+                border
+                border-accent/30
+                hover:border-accent
+                transition-colors
+                duration-200
+              "
             >
-              <ShoppingCart size={18} />
+              <ShoppingCart
+                size={16}
+                className="sm:w-[18px] sm:h-[18px]"
+              />
             </button>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
   );
 }

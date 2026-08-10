@@ -15,6 +15,9 @@ import EditProfile from "./pages/EditProfile";
 import Wishlist from "./pages/Wishlist";
 import AIAssistant from "./components/AIAssistant";
 import Compare from "./pages/Compare";
+import Payment from "./pages/Payment";
+import OrderSuccess from "./pages/OrderSuccess";
+import Orders from "./pages/Orders";
 
 function NotFound() {
   return (
@@ -49,6 +52,12 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/profile/edit"element={<EditProfile />}/>
             <Route path="/compare" element={<Compare />} />
+            <Route path="/payment" element={<Payment />} />
+           <Route
+  path="/order-success/:orderId"
+  element={<OrderSuccess />}
+/>
+            <Route path="/orders" element={<Orders />} />
           </Routes>
         </main>
         <AIAssistant />

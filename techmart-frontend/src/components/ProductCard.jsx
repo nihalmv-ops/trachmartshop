@@ -119,12 +119,10 @@ export default function ProductCard({
       return;
     }
 
-    document
-      .querySelectorAll("video")
-      .forEach((video) => {
-        video.pause();
-        video.currentTime = 0;
-      });
+    document.querySelectorAll("video").forEach((video) => {
+      video.pause();
+      video.currentTime = 0;
+    });
 
     setActiveVideo(product.id);
   };
@@ -194,125 +192,198 @@ export default function ProductCard({
           PRODUCT IMAGE / VIDEO
       ========================================== */}
 
-      <Link
-        to={`/product/${product.id}`}
-        className="block w-full"
+      <div
+        className="
+          relative
+          w-full
+          aspect-square
+          overflow-hidden
+          bg-surface-light
+        "
       >
-        <div
-          className="
-            relative
-            w-full
-            aspect-square
-            overflow-hidden
-            bg-surface-light
-          "
-          onClick={playVideo}
-        >
-          {/* Product Image */}
+        {/* =====================================
+            IMAGE
+        ====================================== */}
 
-          <img
-            src={product.image}
-            alt={product.name}
-            loading="lazy"
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          onClick={playVideo}
+          className={`
+            absolute
+            inset-0
+            w-full
+            h-full
+            object-cover
+            cursor-pointer
+            transition-all
+            duration-500
+            ${
               activeVideo === product.id
                 ? "opacity-0 scale-105"
                 : "opacity-100 group-hover:scale-105"
-            }`}
-          />
+            }
+          `}
+        />
 
-          {/* Product Video */}
+        {/* =====================================
+            VIDEO
+        ====================================== */}
 
-          {product.video && (
-            <video
-              ref={videoRef}
-              src={product.video}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              controls={false}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
+        {product.video && (
+          <video
+            ref={videoRef}
+            src={product.video}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            controls={false}
+            onClick={playVideo}
+            className={`
+              absolute
+              inset-0
+              w-full
+              h-full
+              object-cover
+              cursor-pointer
+              transition-all
+              duration-500
+              ${
                 activeVideo === product.id
                   ? "opacity-100"
                   : "opacity-0 pointer-events-none"
-              }`}
-            />
-          )}
-
-          {/* =====================================
-              DISCOUNT / NEW
-          ====================================== */}
-
-          <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-20 flex flex-col gap-1.5">
-            {discount > 0 && (
-              <span className="bg-sale text-base text-[10px] sm:text-[11px] font-bold font-mono px-1.5 sm:px-2 py-1 rounded">
-                -{discount}%
-              </span>
-            )}
-
-            {product.tags?.includes("new") && (
-              <span className="bg-accent text-base text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-1 rounded">
-                NEW
-              </span>
-            )}
-          </div>
-
-          {/* =====================================
-              WISHLIST BUTTON
-          ====================================== */}
-
-          <button
-            type="button"
-            onClick={handleWishlist}
-            aria-label={
-              isWishlisted
-                ? `Remove ${product.name} from wishlist`
-                : `Add ${product.name} to wishlist`
-            }
-            title={
-              isWishlisted
-                ? "Remove from wishlist"
-                : "Add to wishlist"
-            }
-            className={`
-              absolute
-              top-2.5
-              right-2.5
-              sm:top-3
-              sm:right-3
-              z-30
-              w-9
-              h-9
-              sm:w-10
-              sm:h-10
-              rounded-full
-              flex
-              items-center
-              justify-center
-              backdrop-blur-md
-              border
-              transition-all
-              duration-300
-              ${
-                isWishlisted
-                  ? "bg-red-500 border-red-500 text-white"
-                  : "bg-black/60 border-white/20 text-white hover:bg-red-500 hover:border-red-500"
               }
             `}
-          >
-            <Heart
-              size={18}
-              className="sm:w-[19px] sm:h-[19px]"
-              fill={
-                isWishlisted
-                  ? "currentColor"
-                  : "none"
-              }
-            />
-          </button>
+          />
+        )}
+
+        {/* =====================================
+            PRODUCT PAGE CLICK AREA
+        ====================================== */}
+
+        <Link
+          to={`/product/${product.id}`}
+          aria-label={`View ${product.name}`}
+          className="
+            absolute
+            inset-0
+            z-[5]
+            pointer-events-none
+          "
+        />
+
+        {/* =====================================
+            DISCOUNT / NEW
+        ====================================== */}
+
+        <div
+          className="
+            absolute
+            top-2.5
+            left-2.5
+            sm:top-3
+            sm:left-3
+            z-20
+            flex
+            flex-col
+            gap-1.5
+            pointer-events-none
+          "
+        >
+          {discount > 0 && (
+            <span
+              className="
+                bg-sale
+                text-base
+                text-[10px]
+                sm:text-[11px]
+                font-bold
+                font-mono
+                px-1.5
+                sm:px-2
+                py-1
+                rounded
+              "
+            >
+              -{discount}%
+            </span>
+          )}
+
+          {product.tags?.includes("new") && (
+            <span
+              className="
+                bg-accent
+                text-base
+                text-[10px]
+                sm:text-[11px]
+                font-bold
+                px-1.5
+                sm:px-2
+                py-1
+                rounded
+              "
+            >
+              NEW
+            </span>
+          )}
         </div>
-      </Link>
+
+        {/* =====================================
+            WISHLIST BUTTON
+        ====================================== */}
+
+        <button
+          type="button"
+          onClick={handleWishlist}
+          aria-label={
+            isWishlisted
+              ? `Remove ${product.name} from wishlist`
+              : `Add ${product.name} to wishlist`
+          }
+          title={
+            isWishlisted
+              ? "Remove from wishlist"
+              : "Add to wishlist"
+          }
+          className={`
+            absolute
+            top-2.5
+            right-2.5
+            sm:top-3
+            sm:right-3
+            z-30
+            w-9
+            h-9
+            sm:w-10
+            sm:h-10
+            rounded-full
+            flex
+            items-center
+            justify-center
+            backdrop-blur-md
+            border
+            transition-all
+            duration-300
+            ${
+              isWishlisted
+                ? "bg-red-500 border-red-500 text-white"
+                : "bg-black/60 border-white/20 text-white hover:bg-red-500 hover:border-red-500"
+            }
+          `}
+        >
+          <Heart
+            size={18}
+            className="sm:w-[19px] sm:h-[19px]"
+            fill={
+              isWishlisted
+                ? "currentColor"
+                : "none"
+            }
+          />
+        </button>
+      </div>
 
       {/* =========================================
           PRODUCT DETAILS
@@ -329,13 +400,15 @@ export default function ProductCard({
           min-w-0
         "
       >
-        {/* Brand */}
+        {/* =====================================
+            BRAND
+        ====================================== */}
 
         <p
           className="
             text-[10px]
             sm:text-xs
-            text-ink-faint
+            text-gray-400
             uppercase
             tracking-wide
             font-mono
@@ -345,31 +418,45 @@ export default function ProductCard({
           {product.brand}
         </p>
 
-        {/* Product Name */}
+        {/* =====================================
+            PRODUCT NAME
+        ====================================== */}
 
         <Link
           to={`/product/${product.id}`}
-          className="min-w-0"
+          className="
+            block
+            min-w-0
+            w-full
+            cursor-pointer
+            no-underline
+            relative
+            z-10
+          "
+          aria-label={`View ${product.name}`}
         >
           <h3
             className="
               font-display
               font-semibold
-              text-ink
+              !text-white
               leading-snug
-              hover:text-accent
+              hover:!text-[#63D69B]
               transition-colors
               break-words
               line-clamp-2
               text-sm
               sm:text-base
+              cursor-pointer
             "
           >
             {product.name}
           </h3>
         </Link>
 
-        {/* Rating */}
+        {/* =====================================
+            RATING
+        ====================================== */}
 
         <div className="min-w-0 overflow-hidden">
           <RatingStars
@@ -378,7 +465,9 @@ export default function ProductCard({
           />
         </div>
 
-        {/* Specifications */}
+        {/* =====================================
+            SPECIFICATIONS
+        ====================================== */}
 
         <div className="w-full min-w-0 overflow-hidden">
           <SpecStrip
@@ -392,7 +481,7 @@ export default function ProductCard({
         </div>
 
         {/* =====================================
-            PRICE + ACTION BUTTONS
+            PRICE + ACTIONS
         ====================================== */}
 
         <div
@@ -408,7 +497,9 @@ export default function ProductCard({
             min-w-0
           "
         >
-          {/* Price */}
+          {/* =================================
+              PRICE
+          ================================= */}
 
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-1.5 min-w-0">
@@ -418,7 +509,7 @@ export default function ProductCard({
                   font-bold
                   text-base
                   sm:text-lg
-                  text-ink
+                  !text-white
                   whitespace-nowrap
                 "
               >
@@ -432,7 +523,7 @@ export default function ProductCard({
                   block
                   text-[10px]
                   sm:text-xs
-                  text-ink-faint
+                  text-gray-500
                   line-through
                   font-mono
                   truncate
@@ -443,9 +534,9 @@ export default function ProductCard({
             )}
           </div>
 
-          {/* =====================================
+          {/* =================================
               ACTION BUTTONS
-          ====================================== */}
+          ================================= */}
 
           <div
             className="

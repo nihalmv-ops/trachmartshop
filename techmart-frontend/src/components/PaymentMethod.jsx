@@ -44,28 +44,28 @@ export default function Payment() {
 
   if (!items || items.length === 0) {
     return (
-      <div className="min-h-screen bg-[#080808] text-white px-4 py-16">
+      <div className="min-h-screen bg-base text-ink px-4 py-16">
 
         <div className="max-w-2xl mx-auto text-center">
 
-          <div className="w-20 h-20 mx-auto rounded-2xl bg-[#11251B] border border-[#2C5E47] flex items-center justify-center">
+          <div className="w-20 h-20 mx-auto rounded-2xl bg-surface border border-border flex items-center justify-center shadow-card">
             <ShoppingBag
               size={36}
-              className="text-[#63D69B]"
+              className="text-accent"
             />
           </div>
 
-          <h1 className="mt-7 text-3xl font-bold">
+          <h1 className="mt-7 text-3xl font-bold text-ink">
             Your Cart is Empty
           </h1>
 
-          <p className="mt-3 text-gray-500">
+          <p className="mt-3 text-ink-muted">
             Add some products before continuing to payment.
           </p>
 
           <Link
             to="/"
-            className="inline-flex items-center gap-2 mt-7 rounded-xl bg-[#1F5D43] hover:bg-[#2FA36B] px-6 py-3 font-semibold transition"
+            className="inline-flex items-center gap-2 mt-7 rounded-xl bg-accent hover:bg-accent-cyan text-white px-6 py-3 font-semibold transition"
           >
             <ArrowLeft size={18} />
             Browse Products
@@ -264,7 +264,7 @@ export default function Payment() {
         <div className="space-y-5">
 
           <div>
-            <label className="block text-sm text-gray-400 mb-2">
+            <label className="block text-sm text-ink-muted mb-2">
               Card Number
             </label>
 
@@ -272,7 +272,7 @@ export default function Payment() {
 
               <CreditCard
                 size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint"
               />
 
               <input
@@ -289,7 +289,7 @@ export default function Payment() {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-2">
+            <label className="block text-sm text-ink-muted mb-2">
               Card Holder Name
             </label>
 
@@ -306,7 +306,7 @@ export default function Payment() {
           <div className="grid grid-cols-2 gap-4">
 
             <div>
-              <label className="block text-sm text-gray-400 mb-2">
+              <label className="block text-sm text-ink-muted mb-2">
                 Expiry Date
               </label>
 
@@ -322,7 +322,7 @@ export default function Payment() {
             </div>
 
             <div>
-              <label className="block text-sm text-gray-400 mb-2">
+              <label className="block text-sm text-ink-muted mb-2">
                 CVV
               </label>
 
@@ -346,7 +346,7 @@ export default function Payment() {
 
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-gray-500">
+          <div className="flex items-center gap-2 text-xs text-ink-faint">
             <Lock size={14} />
             Your payment information is protected.
           </div>
@@ -360,7 +360,7 @@ export default function Payment() {
         <div className="space-y-5">
 
           <div>
-            <label className="block text-sm text-gray-400 mb-2">
+            <label className="block text-sm text-ink-muted mb-2">
               UPI ID
             </label>
 
@@ -380,14 +380,14 @@ export default function Payment() {
               (name) => (
                 <div
                   key={name}
-                  className="rounded-xl border border-[#1F3A2D] bg-[#101010] p-3 text-center"
+                  className="rounded-xl border border-border bg-surface-light p-3 text-center"
                 >
                   <Smartphone
                     size={20}
-                    className="mx-auto text-[#63D69B]"
+                    className="mx-auto text-accent"
                   />
 
-                  <p className="text-xs text-gray-400 mt-2">
+                  <p className="text-xs text-ink-muted mt-2">
                     {name}
                   </p>
                 </div>
@@ -404,7 +404,7 @@ export default function Payment() {
       return (
         <div>
 
-          <label className="block text-sm text-gray-400 mb-2">
+          <label className="block text-sm text-ink-muted mb-2">
             Select Your Bank
           </label>
 
@@ -448,7 +448,7 @@ export default function Payment() {
       return (
         <div>
 
-          <label className="block text-sm text-gray-400 mb-3">
+          <label className="block text-sm text-ink-muted mb-3">
             Select Wallet
           </label>
 
@@ -471,8 +471,8 @@ export default function Payment() {
                 }
                 className={`rounded-xl border p-4 text-sm transition ${
                   paymentData.wallet === wallet
-                    ? "border-[#63D69B] bg-[#11251B] text-[#63D69B]"
-                    : "border-[#1F3A2D] bg-[#101010] text-gray-400 hover:border-[#2C5E47]"
+                    ? "border-accent bg-surface-light text-ink font-semibold"
+                    : "border-border bg-surface text-ink-muted hover:border-accent"
                 }`}
               >
                 <Wallet
@@ -495,11 +495,11 @@ export default function Payment() {
     /* COD */
 
     return (
-      <div className="rounded-2xl border border-[#2C5E47] bg-[#11251B] p-5">
+      <div className="rounded-2xl border border-border bg-surface-light p-5">
 
         <div className="flex items-start gap-4">
 
-          <div className="w-11 h-11 rounded-xl bg-[#1F5D43] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center shrink-0">
             <Banknote
               size={22}
               className="text-white"
@@ -507,11 +507,11 @@ export default function Payment() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-white">
+            <h3 className="font-semibold text-ink">
               Cash on Delivery
             </h3>
 
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-ink-muted mt-1">
               Pay in cash when your order is delivered.
             </p>
           </div>
@@ -523,32 +523,32 @@ export default function Payment() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white px-4 py-10 md:px-8">
+    <div className="min-h-screen bg-base text-ink px-4 py-10 md:px-8">
 
       <style>{`
         .payment-input {
           width: 100%;
-          background: #101010;
-          border: 1px solid #1F3A2D;
+          background: #181F1B;
+          border: 1px solid #23382C;
           border-radius: 12px;
           padding: 13px 15px;
-          color: white;
+          color: #F7FBF8;
           outline: none;
           transition: all .2s ease;
         }
 
         .payment-input:focus {
-          border-color: #2C5E47;
-          box-shadow: 0 0 0 3px rgba(99,214,155,.06);
+          border-color: #D4AF37;
+          box-shadow: 0 0 0 3px rgba(42,163,107,.16);
         }
 
         .payment-input::placeholder {
-          color: #555;
+          color: #7A877F;
         }
 
         .payment-input option {
-          background: #101010;
-          color: white;
+          background: #101412;
+          color: #F7FBF8;
         }
       `}</style>
 
@@ -560,7 +560,7 @@ export default function Payment() {
 
           <Link
             to="/cart"
-            className="inline-flex items-center gap-2 text-gray-500 hover:text-[#63D69B] transition"
+            className="inline-flex items-center gap-2 text-ink-muted hover:text-accent transition"
           >
             <ArrowLeft size={17} />
             Back to Cart
@@ -568,15 +568,15 @@ export default function Payment() {
 
           <div className="mt-6">
 
-            <p className="text-[#63D69B] text-xs uppercase tracking-[4px] font-semibold">
+            <p className="text-accent text-xs uppercase tracking-[4px] font-semibold">
               Secure Checkout
             </p>
 
-            <h1 className="mt-2 text-3xl md:text-4xl font-bold">
+            <h1 className="mt-2 text-3xl md:text-4xl font-bold text-ink">
               Payment
             </h1>
 
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-ink-muted">
               Choose your preferred payment method.
             </p>
 
@@ -592,15 +592,15 @@ export default function Payment() {
 
             {/* LEFT */}
 
-            <div className="rounded-3xl bg-[#0B0B0B] border border-[#1F3A2D] overflow-hidden">
+            <div className="rounded-3xl bg-surface border border-border shadow-card overflow-hidden">
 
               <div className="p-6 md:p-8">
 
-                <h2 className="text-xl font-bold">
+                <h2 className="text-xl font-bold text-ink">
                   Payment Method
                 </h2>
 
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-ink-muted mt-1">
                   Select how you want to pay.
                 </p>
 
@@ -624,40 +624,40 @@ export default function Payment() {
                         }
                         className={`relative text-left rounded-2xl border p-4 transition-all ${
                           selected
-                            ? "bg-[#11251B] border-[#63D69B]"
-                            : "bg-[#101010] border-[#1F3A2D] hover:border-[#2C5E47]"
+                            ? "bg-surface-light border-accent"
+                            : "bg-surface border-border hover:border-accent-cyan"
                         }`}
                       >
 
                         {selected && (
                           <CheckCircle2
                             size={18}
-                            className="absolute top-4 right-4 text-[#63D69B]"
+                            className="absolute top-4 right-4 text-accent"
                           />
                         )}
 
                         <div
                           className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                             selected
-                              ? "bg-[#1F5D43]"
-                              : "bg-[#181818]"
+                              ? "bg-accent"
+                              : "bg-surface-light"
                           }`}
                         >
                           <Icon
                             size={19}
                             className={
                               selected
-                                ? "text-[#63D69B]"
-                                : "text-gray-500"
+                                ? "text-white"
+                                : "text-ink-muted"
                             }
                           />
                         </div>
 
-                        <h3 className="mt-3 text-sm font-semibold text-white">
+                        <h3 className="mt-3 text-sm font-semibold text-ink">
                           {method.title}
                         </h3>
 
-                        <p className="text-xs text-gray-600 mt-1">
+                        <p className="text-xs text-ink-faint mt-1">
                           {method.description}
                         </p>
 
@@ -669,9 +669,9 @@ export default function Payment() {
 
                 {/* FORM */}
 
-                <div className="mt-8 pt-7 border-t border-[#1F3A2D]">
+                <div className="mt-8 pt-7 border-t border-border">
 
-                  <h3 className="text-lg font-semibold mb-5">
+                  <h3 className="text-lg font-semibold text-ink mb-5">
                     {methods.find(
                       (m) => m.id === paymentMethod
                     )?.title}
@@ -689,15 +689,15 @@ export default function Payment() {
 
             <div className="lg:sticky lg:top-6 h-fit">
 
-              <div className="rounded-3xl bg-[#0B0B0B] border border-[#1F3A2D] overflow-hidden">
+              <div className="rounded-3xl bg-surface border border-border shadow-card overflow-hidden">
 
-                <div className="p-6 border-b border-[#1F3A2D]">
+                <div className="p-6 border-b border-border">
 
-                  <h2 className="text-xl font-bold">
+                  <h2 className="text-xl font-bold text-ink">
                     Order Summary
                   </h2>
 
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm text-ink-muted mt-1">
                     {count} item{count !== 1 ? "s" : ""}
                   </p>
 
@@ -717,20 +717,20 @@ export default function Payment() {
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-16 h-16 rounded-xl object-cover bg-[#101010]"
+                        className="w-16 h-16 rounded-xl object-cover bg-surface-light"
                       />
 
                       <div className="min-w-0 flex-1">
 
-                        <h3 className="text-sm font-semibold text-white line-clamp-2">
+                        <h3 className="text-sm font-semibold text-ink line-clamp-2">
                           {item.name}
                         </h3>
 
-                        <p className="text-xs text-gray-600 mt-1">
+                        <p className="text-xs text-ink-faint mt-1">
                           Qty: {item.qty}
                         </p>
 
-                        <p className="text-sm text-[#63D69B] font-semibold mt-1">
+                        <p className="text-sm text-accent font-semibold mt-1">
                           {formatINR(
                             item.price * item.qty
                           )}
@@ -746,15 +746,15 @@ export default function Payment() {
 
                 {/* TOTAL */}
 
-                <div className="p-6 border-t border-[#1F3A2D] space-y-3">
+                <div className="p-6 border-t border-border space-y-3">
 
                   <div className="flex justify-between text-sm">
 
-                    <span className="text-gray-500">
+                    <span className="text-ink-muted">
                       Subtotal
                     </span>
 
-                    <span>
+                    <span className="text-ink">
                       {formatINR(subtotal)}
                     </span>
 
@@ -762,23 +762,23 @@ export default function Payment() {
 
                   <div className="flex justify-between text-sm">
 
-                    <span className="text-gray-500">
+                    <span className="text-ink-muted">
                       Delivery
                     </span>
 
-                    <span className="text-[#63D69B]">
+                    <span className="text-accent font-semibold">
                       FREE
                     </span>
 
                   </div>
 
-                  <div className="border-t border-[#1F3A2D] pt-4 flex justify-between">
+                  <div className="border-t border-border pt-4 flex justify-between">
 
-                    <span className="font-semibold">
+                    <span className="font-semibold text-ink">
                       Total
                     </span>
 
-                    <span className="text-xl font-bold text-[#63D69B]">
+                    <span className="text-xl font-bold text-ink">
                       {formatINR(subtotal)}
                     </span>
 
@@ -787,7 +787,7 @@ export default function Payment() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full mt-3 rounded-xl bg-[#1F5D43] hover:bg-[#2FA36B] disabled:opacity-50 disabled:cursor-not-allowed text-white py-3.5 font-semibold transition flex items-center justify-center gap-2"
+                    className="w-full mt-3 rounded-xl bg-button border border-gold/45 hover:border-gold-light hover:brightness-110 hover:shadow-glow disabled:opacity-50 disabled:cursor-not-allowed text-white py-3.5 font-semibold transition flex items-center justify-center gap-2"
                   >
 
                     {loading ? (
@@ -804,7 +804,7 @@ export default function Payment() {
 
                   </button>
 
-                  <p className="text-center text-[11px] text-gray-600 pt-2">
+                  <p className="text-center text-[11px] text-ink-faint pt-2">
                     Frontend demo — no real payment will be charged.
                   </p>
 

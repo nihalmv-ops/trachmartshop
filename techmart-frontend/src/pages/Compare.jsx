@@ -39,22 +39,22 @@ export default function Compare() {
 
             <div className="flex items-center gap-3">
 
-              <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#11251B] border border-[#2C5E47] flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-surface-light border border-border flex items-center justify-center">
 
                 <GitCompare
                   size={20}
-                  className="text-[#63D69B] sm:w-[22px] sm:h-[22px]"
+                  className="text-accent sm:w-[22px] sm:h-[22px]"
                 />
 
               </div>
 
               <div className="min-w-0">
 
-                <p className="text-[#63D69B] text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] font-semibold">
+                <p className="text-accent text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] font-semibold">
                   Product Comparison
                 </p>
 
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mt-1 text-white">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mt-1 text-ink">
                   Compare Products
                 </h1>
 
@@ -62,7 +62,7 @@ export default function Compare() {
 
             </div>
 
-            <p className="text-gray-500 mt-3 text-sm sm:text-base">
+            <p className="text-ink-muted mt-3 text-sm sm:text-[16px]">
               Compare up to 3 products side by side.
             </p>
 
@@ -86,7 +86,7 @@ export default function Compare() {
                 rounded-xl
                 border
                 border-red-500/30
-                text-red-400
+                text-red-500
                 hover:bg-red-500
                 hover:text-white
                 transition
@@ -112,8 +112,9 @@ export default function Compare() {
             rounded-2xl
             sm:rounded-3xl
             border
-            border-[#1F3A2D]
-            bg-[#0B0B0B]
+            border-border
+            bg-surface
+            shadow-card
             flex
             flex-col
             items-center
@@ -129,9 +130,9 @@ export default function Compare() {
               sm:w-20
               sm:h-20
               rounded-2xl
-              bg-[#11251B]
+              bg-surface-light
               border
-              border-[#2C5E47]
+              border-border
               flex
               items-center
               justify-center
@@ -139,16 +140,16 @@ export default function Compare() {
 
               <GitCompare
                 size={30}
-                className="text-[#63D69B] sm:w-[36px] sm:h-[36px]"
+                className="text-accent sm:w-[36px] sm:h-[36px]"
               />
 
             </div>
 
-            <h2 className="mt-5 sm:mt-6 text-xl sm:text-2xl font-bold text-white">
+            <h2 className="mt-5 sm:mt-6 text-xl sm:text-2xl font-bold text-ink">
               No Products to Compare
             </h2>
 
-            <p className="mt-3 text-gray-500 max-w-md text-sm sm:text-base">
+            <p className="mt-3 text-ink-muted max-w-md text-sm sm:text-[16px]">
               Add products to comparison from the
               product cards or AI Assistant.
             </p>
@@ -163,8 +164,10 @@ export default function Compare() {
                 justify-center
                 gap-2
                 rounded-xl
-                bg-[#1F5D43]
-                hover:bg-[#2FA36B]
+                bg-button
+                border border-gold/45
+                hover:brightness-110
+                text-white
                 px-5
                 sm:px-6
                 py-3
@@ -180,10 +183,6 @@ export default function Compare() {
 
         ) : (
 
-          /* =========================================
-              COMPARISON TABLE
-          ========================================== */
-
           <div className="
             w-full
             overflow-x-auto
@@ -191,8 +190,9 @@ export default function Compare() {
             rounded-2xl
             sm:rounded-3xl
             border
-            border-[#1F3A2D]
-            bg-[#0B0B0B]
+            border-border
+            bg-surface
+            shadow-card
             overscroll-x-contain
           ">
 
@@ -215,7 +215,7 @@ export default function Compare() {
               <div className="
                 border-b
                 border-r
-                border-[#1F3A2D]
+                border-border
                 p-3
                 sm:p-5
               " />
@@ -232,7 +232,7 @@ export default function Compare() {
                   className="
                     border-b
                     border-r
-                    border-[#1F3A2D]
+                    border-border
                     p-3
                     sm:p-5
                   "
@@ -258,7 +258,7 @@ export default function Compare() {
                         sm:h-8
                         rounded-lg
                         bg-red-500/10
-                        text-red-400
+                        text-red-500
                         hover:bg-red-500
                         hover:text-white
                         flex
@@ -284,7 +284,7 @@ export default function Compare() {
                         sm:h-44
                         object-contain
                         rounded-xl
-                        bg-[#101010]
+                        bg-surface-light
                         p-3
                         sm:p-4
                       "
@@ -296,7 +296,7 @@ export default function Compare() {
                     <p className="
                       text-[10px]
                       sm:text-xs
-                      text-gray-500
+                      text-ink-muted
                       uppercase
                       tracking-wider
                       mt-3
@@ -310,11 +310,11 @@ export default function Compare() {
 
                     <h2 className="
                       font-semibold
-                      text-white
+                      text-ink
                       mt-1
                       pr-7
                       text-sm
-                      sm:text-base
+                      sm:text-[16px]
                       leading-snug
                     ">
                       {product.name}
@@ -324,9 +324,9 @@ export default function Compare() {
                     {/* PRICE */}
 
                     <p className="
-                      text-[#63D69B]
+                      text-ink
                       font-bold
-                      text-base
+                      text-[16px]
                       sm:text-lg
                       mt-2
                       sm:mt-3
@@ -351,8 +351,9 @@ export default function Compare() {
                         justify-center
                         gap-2
                         rounded-xl
-                        bg-[#1F5D43]
-                        hover:bg-[#2FA36B]
+                        bg-button
+                        border border-gold/45
+                        hover:brightness-110
                         text-white
                         py-2.5
                         font-semibold
@@ -503,11 +504,11 @@ export default function Compare() {
             gap-2
             mt-6
             sm:mt-8
-            text-gray-400
-            hover:text-[#63D69B]
+            text-ink-muted
+            hover:text-accent
             transition
             text-sm
-            sm:text-base
+            sm:text-[16px]
           "
         >
           <ArrowLeft size={17} />
@@ -530,18 +531,18 @@ function CompareLabel({ label }) {
     <div className="
       border-b
       border-r
-      border-[#1F3A2D]
+      border-border
       p-3
       sm:p-5
       flex
       items-center
-      bg-[#0D1712]
+      bg-surface-light
     ">
       <span className="
         text-xs
         sm:text-sm
         font-semibold
-        text-gray-400
+        text-ink-muted
       ">
         {label}
       </span>
@@ -559,7 +560,7 @@ function CompareValue({ value }) {
     <div className="
       border-b
       border-r
-      border-[#1F3A2D]
+      border-border
       p-3
       sm:p-5
       flex
@@ -569,7 +570,7 @@ function CompareValue({ value }) {
       <span className="
         text-xs
         sm:text-sm
-        text-gray-300
+        text-ink
         break-words
       ">
         {value}

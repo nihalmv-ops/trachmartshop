@@ -7,9 +7,9 @@ import mobileVideo from "../assets/mobile-demo.mp4";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden bg-hero">
       {/* =========================================
-          GREEN GLOW
+          EMERALD & GOLD GLOW
       ========================================== */}
 
       <div
@@ -24,7 +24,7 @@ export default function Hero() {
           sm:h-96
           rounded-full
           bg-accent
-          opacity-20
+          opacity-25
           blur-[120px]
           sm:blur-[150px]
         "
@@ -41,8 +41,8 @@ export default function Hero() {
           sm:w-[500px]
           sm:h-[500px]
           rounded-full
-          bg-accent
-          opacity-10
+          bg-gold
+          opacity-15
           blur-[130px]
           sm:blur-[170px]
         "
@@ -92,7 +92,7 @@ export default function Hero() {
               max-w-full
             "
           >
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-gold-light animate-pulse shrink-0" />
 
             <span
               className="
@@ -100,7 +100,7 @@ export default function Hero() {
                 sm:text-xs
                 tracking-wider
                 font-semibold
-                text-accent
+                text-accent-cyan
                 whitespace-nowrap
               "
             >
@@ -125,7 +125,7 @@ export default function Hero() {
             Find Your
             <br />
 
-            <span className="text-accent">
+            <span className="bg-gradient-to-r from-[#38C17F] via-[#63D69B] to-[#F5D061] bg-clip-text text-transparent">
               Perfect Device.
             </span>
           </h1>
@@ -136,7 +136,7 @@ export default function Hero() {
             className="
               mt-5
               sm:mt-6
-              text-base
+              text-[16px]
               sm:text-lg
               leading-7
               sm:leading-8

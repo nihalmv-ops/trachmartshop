@@ -25,7 +25,7 @@ export default function FeaturedProducts({
         action={
           <Link
             to="/shop/laptop"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#D6DFD4] bg-white px-5 py-2.5 font-medium text-[#5E7D5A] shadow-sm transition-all duration-300 hover:bg-[#5E7D5A] hover:text-white"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-gold/40 bg-surface px-5 py-2.5 font-medium text-gold-light shadow-sm transition-all duration-300 hover:bg-accent hover:text-white hover:border-accent"
           >
             View All
             <ArrowRight size={18} />

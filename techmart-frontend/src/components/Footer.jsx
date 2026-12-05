@@ -19,10 +19,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 bg-base border-t border-border">
+    <footer className="relative mt-24 bg-[#070908] border-t border-border text-ink">
 
-      {/* Green Glow */}
-      <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-accent to-transparent opacity-40"></div>
+      {/* Emerald & Gold Glow */}
+      <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-accent to-gold opacity-65"></div>
 
       <div className="container-shell py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
 
@@ -31,8 +31,8 @@ export default function Footer() {
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface border border-border shadow-card">
-              <Cpu className="text-accent" size={22} />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0F1B15] border border-gold/40 shadow-card">
+              <Cpu className="text-accent-cyan" size={22} />
             </div>
 
             <div>
@@ -51,22 +51,22 @@ export default function Footer() {
 
             <a
               href={`tel:${siteConfig.contact.phone}`}
-              className="flex items-center gap-3 hover:text-accent transition-colors"
+              className="flex items-center gap-3 hover:text-gold-light transition-colors"
             >
-              <Phone size={18} />
+              <Phone size={18} className="text-gold-light" />
               {siteConfig.contact.phone}
             </a>
 
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              className="flex items-center gap-3 hover:text-accent transition-colors"
+              className="flex items-center gap-3 hover:text-gold-light transition-colors"
             >
-              <Mail size={18} />
+              <Mail size={18} className="text-gold-light" />
               {siteConfig.contact.email}
             </a>
 
             <div className="flex items-start gap-3">
-              <MapPin size={18} className="mt-1 text-accent" />
+              <MapPin size={18} className="mt-1 text-gold-light" />
               <span>{siteConfig.contact.address}</span>
             </div>
 
@@ -151,7 +151,7 @@ function FooterColumn({ title, links }) {
           <li key={link.label}>
             <Link
               to={link.path}
-              className="text-ink-muted hover:text-accent transition-colors duration-300"
+              className="text-ink-muted hover:text-gold-light transition-colors duration-300"
             >
               {link.label}
             </Link>
@@ -171,7 +171,7 @@ function SocialIcon({ href, Icon, label }) {
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="flex h-10 w-10 items-center justify-center rounded-full bg-surface border border-border text-accent hover:bg-accent hover:text-white transition-all duration-300 shadow-card"
+      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F1B15] border border-gold/35 text-gold-light hover:bg-accent hover:border-accent hover:text-white transition-all duration-300 shadow-card"
     >
       <Icon size={18} />
     </a>

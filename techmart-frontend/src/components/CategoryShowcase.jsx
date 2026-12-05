@@ -18,10 +18,10 @@ export default function CategoryShowcase() {
             key={cat.id}
             to={`/shop/${cat.slug}`}
             className="group relative overflow-hidden rounded-3xl
-            border border-[#1F3A2D]
-            bg-[#0B0B0B]
-            shadow-[0_10px_40px_rgba(0,0,0,.55)]
-            hover:shadow-[0_15px_60px_rgba(17,95,65,.45)]
+            border border-border
+            bg-surface
+            shadow-card
+            hover:shadow-glow
             transition-all duration-500 h-72"
           >
             <img
@@ -30,27 +30,27 @@ export default function CategoryShowcase() {
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
             />
 
-            {/* Dark Premium Overlay */}
+            {/* Emerald-Obsidian Overlay */}
 
             <div className="absolute inset-0 bg-gradient-to-t
-            from-[#050505]/95
-            via-[#0D2218]/55
+            from-[#060807]/95
+            via-[#0E2318]/55
             to-transparent"></div>
 
-            {/* Green Glow */}
+            {/* Gold + Emerald Highlight Glow */}
 
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(35,120,80,.25),transparent_55%)]"></div>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,.22),transparent_55%)]"></div>
 
             {/* Content */}
 
             <div className="relative h-full flex items-end justify-between p-7">
 
               <div>
-                <h3 className="text-3xl font-bold text-white">
+                <h3 className="text-3xl font-bold text-ink">
                   {cat.name}
                 </h3>
 
-                <p className="mt-2 text-gray-300">
+                <p className="mt-2 text-ink-muted">
                   {cat.tagline}
                 </p>
               </div>
@@ -59,11 +59,12 @@ export default function CategoryShowcase() {
                 className="
                 flex h-12 w-12 items-center justify-center
                 rounded-full
-                bg-[#143322]
-                border border-[#2E6D52]
-                text-[#63D69B]
+                bg-[#0F1B15]
+                border border-gold/45
+                text-gold-light
                 shadow-lg
-                group-hover:bg-[#2E6D52]
+                group-hover:bg-accent
+                group-hover:border-accent
                 group-hover:text-white
                 group-hover:rotate-45
                 group-hover:scale-110
@@ -94,20 +95,20 @@ export function SectionHeading({ eyebrow, title, action }) {
             className="
             inline-block
             rounded-full
-            bg-[#12261C]
-            border border-[#29533F]
+            bg-surface
+            border border-gold/35
             px-4 py-2
             text-sm
             font-semibold
             tracking-wider
             uppercase
-            text-[#63D69B]"
+            text-gold-light"
           >
             {eyebrow}
           </span>
         )}
 
-        <h2 className="mt-4 text-4xl font-bold text-white">
+        <h2 className="mt-4 text-4xl font-bold text-ink">
           {title}
         </h2>
 

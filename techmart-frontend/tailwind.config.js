@@ -6,28 +6,35 @@ export default {
     extend: {
       colors: {
         /* Backgrounds */
-        base: "#050505",
-        surface: "#141414",
-        "surface-light": "#1E1E1E",
-        "surface-hover": "#262626",
-        border: "#2C2C2C",
+        base: "#060807",
+        surface: "#101412",
+        "surface-light": "#181F1B",
+        "surface-hover": "#212B25",
+        border: "#23382C",
+        charcoal: "#090C0A",
 
-        /* Accent Colors */
+        /* Accent Colors (Emerald Green + Gold) */
         accent: {
           DEFAULT: "#2AA36B",
           cyan: "#38C17F",
           dim: "#1E7C52",
         },
 
+        gold: {
+          DEFAULT: "#D4AF37",
+          light: "#F5D061",
+          dim: "#9E7B1C",
+        },
+
         /* Text */
         ink: {
-          DEFAULT: "#F8F8F8",
-          muted: "#C0C0C0",
-          faint: "#8F8F8F",
+          DEFAULT: "#F7FBF8",
+          muted: "#B6C2BA",
+          faint: "#7A877F",
         },
 
         /* Status */
-        sale: "#FF8A3D",
+        sale: "#D4AF37",
         success: "#39D98A",
       },
 
@@ -38,22 +45,22 @@ export default {
       },
 
       boxShadow: {
-        glow: "0 0 30px rgba(42,163,107,.35)",
-        card: "0 15px 40px rgba(0,0,0,.45)",
+        glow: "0 12px 34px rgba(42,163,107,.28), 0 0 22px rgba(212,175,55,.16)",
+        card: "0 16px 38px rgba(0,0,0,.55)",
       },
 
       backgroundImage: {
         "grid-fade":
-          "linear-gradient(to bottom, rgba(5,5,5,0) 0%, #050505 100%)",
+          "linear-gradient(to bottom, rgba(6,8,7,0) 0%, #060807 100%)",
 
         hero:
-          "radial-gradient(circle at top left, rgba(42,163,107,.25), transparent 40%), radial-gradient(circle at bottom right, rgba(18,110,78,.25), transparent 45%), linear-gradient(135deg,#050505,#111111,#15241B,#050505)",
+          "radial-gradient(circle at top left, rgba(42,163,107,.24), transparent 45%), radial-gradient(circle at bottom right, rgba(212,175,55,.16), transparent 45%), linear-gradient(135deg,#060807,#0C120F,#122018,#060807)",
 
         card:
-          "linear-gradient(145deg,#171717,#0E0E0E)",
+          "linear-gradient(145deg,#121915,#0B0E0C)",
 
         button:
-          "linear-gradient(135deg,#2AA36B,#38C17F)",
+          "linear-gradient(135deg,#1E7C52,#2AA36B,#38C17F)",
       },
 
       borderRadius: {

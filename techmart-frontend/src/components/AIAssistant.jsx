@@ -601,13 +601,13 @@ export default function AIAssistant() {
         >
           {/* Glow */}
 
-          <span className="absolute inset-0 rounded-full bg-[#63D69B]/20 blur-xl animate-pulse" />
+          <span className="absolute inset-0 rounded-full bg-accent-cyan/35 blur-xl animate-pulse" />
 
           {/* Pulse */}
 
-          <span className="absolute -top-1 -right-1 z-20 w-3 h-3 rounded-full bg-[#63D69B] animate-ping" />
+          <span className="absolute -top-1 -right-1 z-20 w-3 h-3 rounded-full bg-accent-cyan animate-ping" />
 
-          <span className="absolute -top-1 -right-1 z-30 w-3 h-3 rounded-full bg-[#63D69B]" />
+          <span className="absolute -top-1 -right-1 z-30 w-3 h-3 rounded-full bg-accent-cyan" />
 
           {/* Button */}
 
@@ -620,29 +620,29 @@ export default function AIAssistant() {
               w-16
               h-16
               rounded-full
-              bg-[#0B0B0B]
+              bg-[#090D0B]
               border
-              border-[#2C5E47]
-              shadow-[0_10px_35px_rgba(0,0,0,.55)]
+              border-gold/45
+              shadow-card
               transition-all
               duration-300
               group-hover:scale-110
-              group-hover:border-[#63D69B]
-              group-hover:shadow-[0_0_35px_rgba(99,214,155,.25)]
+              group-hover:border-accent-cyan
+              group-hover:shadow-glow
               animate-[float_3s_ease-in-out_infinite]
             "
           >
-            <span className="absolute inset-2 rounded-full bg-[#11251B] border border-[#1F3A2D]" />
+            <span className="absolute inset-2 rounded-full bg-[#0F1B15] border border-border" />
 
             <Bot
               size={29}
               strokeWidth={1.8}
-              className="relative z-10 text-[#63D69B] transition-transform duration-300 group-hover:rotate-6"
+              className="relative z-10 text-accent-cyan transition-transform duration-300 group-hover:rotate-6"
             />
 
             <Sparkles
               size={13}
-              className="absolute top-3 right-3 z-20 text-white animate-pulse"
+              className="absolute top-3 right-3 z-20 text-gold-light animate-pulse"
             />
           </span>
         </button>
@@ -667,39 +667,39 @@ export default function AIAssistant() {
             flex-col
             overflow-hidden
             rounded-3xl
-            bg-[#080808]
+            bg-surface
             border
-            border-[#1F3A2D]
-            shadow-[0_25px_80px_rgba(0,0,0,.7)]
+            border-border
+            shadow-[0_25px_70px_rgba(24,43,55,.18)]
           "
         >
           {/* =====================================================
               HEADER
           ===================================================== */}
 
-          <div className="shrink-0 bg-[#0B0B0B] border-b border-[#1F3A2D] p-4">
+          <div className="shrink-0 bg-[#090D0B] border-b border-border p-4">
 
             <div className="flex items-center justify-between">
 
               <div className="flex items-center gap-3">
 
-                <div className="relative w-11 h-11 rounded-xl bg-[#11251B] border border-[#2C5E47] flex items-center justify-center">
+                <div className="relative w-11 h-11 rounded-xl bg-[#0F1B15] border border-gold/40 flex items-center justify-center">
 
                   <Bot
                     size={23}
-                    className="text-[#63D69B]"
+                    className="text-accent-cyan"
                   />
 
-                  <span className="absolute -right-1 -bottom-1 w-3 h-3 rounded-full bg-[#63D69B] border-2 border-[#0B0B0B]" />
+                  <span className="absolute -right-1 -bottom-1 w-3 h-3 rounded-full bg-gold-light border-2 border-[#090D0B]" />
 
                 </div>
 
                 <div>
-                  <h3 className="font-display font-bold text-white">
+                  <h3 className="font-display font-bold text-ink">
                     TechMart AI
                   </h3>
 
-                  <p className="text-xs text-[#63D69B]">
+                  <p className="text-xs text-gold-light">
                     Shopping Assistant
                   </p>
                 </div>
@@ -709,7 +709,7 @@ export default function AIAssistant() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="w-9 h-9 rounded-lg bg-[#101010] border border-[#1F3A2D] flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#13251D] transition"
+                className="w-9 h-9 rounded-lg bg-[#0F1B15] border border-border flex items-center justify-center text-ink-muted hover:text-ink hover:bg-surface-hover transition"
               >
                 <X size={18} />
               </button>
@@ -731,17 +731,17 @@ export default function AIAssistant() {
     px-3
     py-2
     rounded-lg
-    bg-[#63D69B]/10
+    bg-surface
     border
-    border-[#63D69B]/20
-    text-[#63D69B]
-    hover:bg-[#1F5D43]
+    border-border
+    text-ink
+    hover:bg-accent
     hover:text-white
-    hover:border-[#63D69B]
+    hover:border-gold/50
     transition-all
   "
 >
-  <div className="w-8 h-8 rounded-lg bg-[#11251B] border border-[#2C5E47] flex items-center justify-center">
+  <div className="w-8 h-8 rounded-lg bg-surface-light border border-border flex items-center justify-center text-accent">
     <GitCompare size={16} />
   </div>
 
@@ -763,7 +763,7 @@ export default function AIAssistant() {
               MESSAGES
           ===================================================== */}
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-base/40">
 
             {messages.map((message) => (
               <div
@@ -778,15 +778,15 @@ export default function AIAssistant() {
                 <div
                   className={
                     message.type === "user"
-                      ? "max-w-[82%] rounded-2xl rounded-br-md bg-[#1F5D43] text-white px-4 py-3 text-sm"
-                      : "max-w-[92%] rounded-2xl rounded-bl-md bg-[#101010] border border-[#1F3A2D] text-gray-200 px-4 py-3 text-sm"
+                      ? "max-w-[82%] rounded-2xl rounded-br-md bg-accent text-white font-medium px-4 py-3 text-sm"
+                      : "max-w-[92%] rounded-2xl rounded-bl-md bg-surface border border-border text-ink px-4 py-3 text-sm shadow-sm"
                   }
                 >
 
                   {/* Bot Label */}
 
                   {message.type === "bot" && (
-                    <div className="flex items-center gap-2 mb-2 text-[#63D69B]">
+                    <div className="flex items-center gap-2 mb-2 text-accent">
 
                       <Bot size={14} />
 
@@ -812,7 +812,7 @@ export default function AIAssistant() {
                         (product) => (
                           <div
                             key={product.id}
-                            className="overflow-hidden rounded-xl bg-[#080808] border border-[#1F3A2D]"
+                            className="overflow-hidden rounded-xl bg-surface-light/70 border border-border"
                           >
 
                             {/* Product */}
@@ -822,35 +822,35 @@ export default function AIAssistant() {
                               onClick={() =>
                                 setOpen(false)
                               }
-                              className="flex gap-3 p-2.5 hover:bg-[#11251B] transition"
+                              className="flex gap-3 p-2.5 hover:bg-surface-hover transition"
                             >
 
                               <img
                                 src={product.image}
                                 alt={product.name}
-                                className="w-16 h-16 rounded-lg object-cover bg-[#101010]"
+                                className="w-16 h-16 rounded-lg object-cover bg-surface"
                               />
 
                               <div className="min-w-0 flex-1">
 
-                                <p className="text-[10px] uppercase tracking-wider text-gray-500">
+                                <p className="text-[10px] uppercase tracking-wider text-ink-faint">
                                   {product.brand}
                                 </p>
 
-                                <h4 className="text-sm font-semibold text-white truncate mt-1">
+                                <h4 className="text-sm font-semibold text-ink truncate mt-1">
                                   {product.name}
                                 </h4>
 
                                 <div className="flex items-center gap-2 mt-1">
 
-                                  <span className="text-[#63D69B] font-bold text-sm">
+                                  <span className="text-accent font-bold text-sm">
                                     {formatINR(
                                       product.price
                                     )}
                                   </span>
 
                                   {product.rating && (
-                                    <span className="text-xs text-gray-500">
+                                    <span className="text-xs text-ink-faint">
                                       ⭐{" "}
                                       {product.rating}
                                     </span>
@@ -862,7 +862,7 @@ export default function AIAssistant() {
 
                               <ChevronRight
                                 size={17}
-                                className="shrink-0 text-gray-500 self-center"
+                                className="shrink-0 text-ink-faint self-center"
                               />
 
                             </Link>
@@ -887,8 +887,8 @@ export default function AIAssistant() {
                                   justify-center
                                   gap-1.5
                                   rounded-lg
-                                  bg-[#1F5D43]
-                                  hover:bg-[#2FA36B]
+                                  bg-accent
+                                  hover:bg-accent-cyan
                                   text-white
                                   text-xs
                                   font-semibold
@@ -927,7 +927,7 @@ export default function AIAssistant() {
                                       product.id
                                     )
                                       ? "bg-red-500 border-red-500 text-white"
-                                      : "bg-[#101010] border-[#1F3A2D] text-gray-400 hover:text-red-400 hover:border-red-500"
+                                      : "bg-surface border-border text-ink-muted hover:text-red-500 hover:border-red-500"
                                   }
                                 `}
                                 aria-label="Wishlist"
@@ -967,21 +967,21 @@ export default function AIAssistant() {
             {typing && (
               <div className="flex justify-start">
 
-                <div className="rounded-2xl rounded-bl-md bg-[#101010] border border-[#1F3A2D] px-4 py-3">
+                <div className="rounded-2xl rounded-bl-md bg-surface border border-border px-4 py-3">
 
                   <div className="flex items-center gap-1">
 
-                    <span className="w-2 h-2 rounded-full bg-[#63D69B] animate-bounce" />
+                    <span className="w-2 h-2 rounded-full bg-accent-cyan animate-bounce" />
 
                     <span
-                      className="w-2 h-2 rounded-full bg-[#63D69B] animate-bounce"
+                      className="w-2 h-2 rounded-full bg-accent-cyan animate-bounce"
                       style={{
                         animationDelay: "150ms",
                       }}
                     />
 
                     <span
-                      className="w-2 h-2 rounded-full bg-[#63D69B] animate-bounce"
+                      className="w-2 h-2 rounded-full bg-accent-cyan animate-bounce"
                       style={{
                         animationDelay: "300ms",
                       }}
@@ -1002,7 +1002,7 @@ export default function AIAssistant() {
               QUICK ACTIONS
           ===================================================== */}
 
-          <div className="shrink-0 px-3 pb-2">
+          <div className="shrink-0 px-3 pb-2 bg-surface">
 
             <div className="flex gap-2 overflow-x-auto pb-1">
 
@@ -1018,12 +1018,12 @@ export default function AIAssistant() {
                     className="
                       shrink-0
                       rounded-full
-                      bg-[#101010]
+                      bg-surface-light
                       border
-                      border-[#1F3A2D]
-                      text-gray-300
-                      hover:text-[#63D69B]
-                      hover:border-[#2C5E47]
+                      border-border
+                      text-ink-muted
+                      hover:text-ink
+                      hover:border-accent
                       px-3
                       py-1.5
                       text-xs
@@ -1043,7 +1043,7 @@ export default function AIAssistant() {
               INPUT
           ===================================================== */}
 
-          <div className="shrink-0 p-3 bg-[#0B0B0B] border-t border-[#1F3A2D]">
+          <div className="shrink-0 p-3 bg-surface-light border-t border-border">
 
             <form
               onSubmit={(e) => {
@@ -1064,17 +1064,17 @@ export default function AIAssistant() {
                 className="
                   flex-1
                   min-w-0
-                  bg-[#101010]
+                  bg-surface
                   border
-                  border-[#1F3A2D]
+                  border-border
                   rounded-xl
                   px-4
                   py-3
                   text-sm
-                  text-white
-                  placeholder:text-gray-600
+                  text-ink
+                  placeholder:text-ink-faint
                   outline-none
-                  focus:border-[#2C5E47]
+                  focus:border-accent
                   transition
                 "
               />
@@ -1089,8 +1089,8 @@ export default function AIAssistant() {
                   w-11
                   h-11
                   rounded-xl
-                  bg-[#1F5D43]
-                  hover:bg-[#2FA36B]
+                  bg-accent
+                  hover:bg-accent-cyan
                   disabled:opacity-40
                   disabled:cursor-not-allowed
                   text-white

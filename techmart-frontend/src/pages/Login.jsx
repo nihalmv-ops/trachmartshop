@@ -28,15 +28,15 @@ export default function Login() {
 
         <div className="text-center mb-8">
 
-          <p className="text-[#63D69B] uppercase tracking-[4px] text-sm font-semibold">
+          <p className="text-accent uppercase tracking-[4px] text-sm font-semibold">
             Welcome Back
           </p>
 
-          <h1 className="mt-3 font-display text-4xl font-bold text-white">
+          <h1 className="mt-3 font-display text-4xl font-bold text-ink">
             Login
           </h1>
 
-          <p className="mt-3 text-gray-400">
+          <p className="mt-3 text-ink-muted">
             Login to continue shopping.
           </p>
 
@@ -44,13 +44,13 @@ export default function Login() {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-3xl bg-[#0B0B0B] border border-[#1F3A2D] p-7 md:p-8 shadow-[0_15px_50px_rgba(0,0,0,.45)]"
+          className="rounded-3xl bg-surface border border-border p-7 md:p-8 shadow-card"
         >
 
           {/* Email */}
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-ink mb-2">
               Email
             </label>
 
@@ -58,7 +58,7 @@ export default function Login() {
 
               <Mail
                 size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#63D69B]"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-accent"
               />
 
               <input
@@ -67,7 +67,7 @@ export default function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full rounded-xl bg-[#101010] border border-[#1F3A2D] text-white placeholder:text-gray-600 pl-11 pr-4 py-3 outline-none focus:border-[#63D69B] transition"
+                className="w-full rounded-xl bg-surface-light border border-border text-ink placeholder:text-ink-faint pl-11 pr-4 py-3 outline-none focus:border-accent transition"
               />
 
             </div>
@@ -77,7 +77,7 @@ export default function Login() {
 
           <div className="mt-5">
 
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-ink mb-2">
               Password
             </label>
 
@@ -85,7 +85,7 @@ export default function Login() {
 
               <Lock
                 size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#63D69B]"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-accent"
               />
 
               <input
@@ -94,7 +94,7 @@ export default function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-xl bg-[#101010] border border-[#1F3A2D] text-white placeholder:text-gray-600 pl-11 pr-4 py-3 outline-none focus:border-[#63D69B] transition"
+                className="w-full rounded-xl bg-surface-light border border-border text-ink placeholder:text-ink-faint pl-11 pr-4 py-3 outline-none focus:border-accent transition"
               />
 
             </div>
@@ -109,11 +109,11 @@ export default function Login() {
             Login
           </button>
 
-          <p className="text-center text-sm text-gray-400 mt-6">
+          <p className="text-center text-sm text-ink-muted mt-6">
             Don't have an account?{" "}
             <Link
               to="/register"
-              className="text-[#63D69B] font-semibold hover:text-white transition"
+              className="text-accent font-semibold hover:text-ink transition"
             >
               Create account
             </Link>

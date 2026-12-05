@@ -185,7 +185,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#050505]/95 backdrop-blur-xl border-b border-[#1F3A2D] shadow-[0_8px_30px_rgba(0,0,0,.55)]">
+    <header className="sticky top-0 z-50 bg-[#09090B]/95 backdrop-blur-xl border-b border-border shadow-[0_8px_30px_rgba(0,0,0,.65)]">
 
       {/* =========================================
           MAIN NAVBAR
@@ -208,14 +208,14 @@ export default function Navbar() {
             }}
             className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0"
           >
-            <div className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#11251B] border border-[#2C5E47] shadow-lg shrink-0">
+            <div className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#0F1B15] border border-gold/40 shadow-sm shrink-0">
               <Cpu
                 size={21}
-                className="text-[#63D69B]"
+                className="text-accent-cyan"
               />
             </div>
 
-            <h2 className="font-display text-lg sm:text-xl xl:text-2xl font-bold text-white truncate max-w-[120px] sm:max-w-[170px] xl:max-w-none">
+            <h2 className="font-display text-lg sm:text-xl xl:text-2xl font-bold text-ink truncate max-w-[120px] sm:max-w-[170px] xl:max-w-none">
               {siteConfig.siteName}
             </h2>
           </Link>
@@ -238,8 +238,8 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   `px-2.5 lg:px-3 xl:px-4 py-2 rounded-xl font-medium text-sm lg:text-[15px] whitespace-nowrap transition-all duration-300 ${
                     isActive
-                      ? "bg-[#1F5D43] text-white shadow-lg"
-                      : "text-gray-300 hover:bg-[#13251D] hover:text-[#63D69B]"
+                      ? "bg-button text-white font-semibold border border-gold/40 shadow-glow"
+                      : "text-ink-muted hover:bg-[#132119] hover:text-gold-light"
                   }`
                 }
               >
@@ -260,12 +260,12 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleSearchOpen}
-              className="flex w-10 h-10 sm:w-11 sm:h-11 items-center justify-center rounded-xl bg-[#101010] border border-[#1F3A2D] hover:bg-[#13251D] transition-all"
+              className="flex w-10 h-10 sm:w-11 sm:h-11 items-center justify-center rounded-xl bg-[#111714] border border-border hover:bg-[#17241D] hover:border-gold/50 transition-all"
               aria-label="Search products"
             >
               <Search
                 size={19}
-                className="text-[#63D69B]"
+                className="text-gold-light"
               />
             </button>
 
@@ -278,11 +278,11 @@ export default function Navbar() {
                 handleSearchClose();
                 setOpen(false);
               }}
-              className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#101010] border border-[#1F3A2D] hover:bg-[#13251D] transition-all"
+              className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#111714] border border-border hover:bg-[#17241D] hover:border-gold/50 transition-all"
             >
               <Heart
                 size={19}
-                className="text-[#63D69B]"
+                className="text-gold-light"
               />
 
               {wishlistCount > 0 && (
@@ -301,15 +301,15 @@ export default function Navbar() {
                 handleSearchClose();
                 setOpen(false);
               }}
-              className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#101010] border border-[#1F3A2D] hover:bg-[#13251D] transition-all"
+              className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#111714] border border-border hover:bg-[#17241D] hover:border-gold/50 transition-all"
             >
               <ShoppingCart
                 size={19}
-                className="text-[#63D69B]"
+                className="text-gold-light"
               />
 
               {count > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#2FA36B] text-white text-[10px] font-bold flex items-center justify-center shadow-lg">
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-white border border-gold/50 text-[10px] font-bold flex items-center justify-center shadow-sm">
                   {count}
                 </span>
               )}
@@ -326,7 +326,7 @@ export default function Navbar() {
                   handleSearchClose();
                   setOpen(false);
                 }}
-                className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#101010] border border-[#1F3A2D] hover:bg-[#13251D] transition-all overflow-hidden"
+                className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#111714] border border-border hover:bg-[#17241D] hover:border-gold/50 transition-all overflow-hidden"
                 aria-label="Profile menu"
               >
                 {isLoggedIn && user?.profileImage ? (
@@ -338,7 +338,7 @@ export default function Navbar() {
                 ) : (
                   <User
                     size={19}
-                    className="text-[#63D69B]"
+                    className="text-gold-light"
                   />
                 )}
               </button>
@@ -346,17 +346,17 @@ export default function Navbar() {
               {/* PROFILE DROPDOWN */}
 
               {profileOpen && (
-                <div className="absolute right-0 top-12 sm:top-14 w-64 rounded-2xl bg-[#0B0B0B] border border-[#1F3A2D] shadow-[0_20px_50px_rgba(0,0,0,.65)] overflow-hidden z-[80]">
+                <div className="absolute right-0 top-12 sm:top-14 w-64 rounded-2xl bg-surface border border-border shadow-card overflow-hidden z-[80]">
 
                   {isLoggedIn ? (
                     <>
                       {/* USER INFO */}
 
-                      <div className="p-4 border-b border-[#1F3A2D]">
+                      <div className="p-4 border-b border-border">
 
                         <div className="flex items-center gap-3">
 
-                          <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#11251B] border border-[#2C5E47] flex items-center justify-center shrink-0">
+                          <div className="w-11 h-11 rounded-xl overflow-hidden bg-surface-light border border-border flex items-center justify-center shrink-0">
 
                             {user?.profileImage ? (
                               <img
@@ -367,7 +367,7 @@ export default function Navbar() {
                             ) : (
                               <User
                                 size={20}
-                                className="text-[#63D69B]"
+                                className="text-accent"
                               />
                             )}
 
@@ -375,11 +375,11 @@ export default function Navbar() {
 
                           <div className="min-w-0">
 
-                            <p className="font-semibold text-white truncate">
+                            <p className="font-semibold text-ink truncate">
                               {user?.name}
                             </p>
 
-                            <p className="text-xs text-gray-500 truncate">
+                            <p className="text-xs text-ink-muted truncate">
                               {user?.email}
                             </p>
 
@@ -396,7 +396,7 @@ export default function Navbar() {
                         onClick={() =>
                           setProfileOpen(false)
                         }
-                        className="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-[#13251D] hover:text-[#63D69B] transition"
+                        className="flex items-center gap-3 px-4 py-3 text-ink hover:bg-surface-light hover:text-accent transition"
                       >
                         <User size={18} />
                         Profile
@@ -409,7 +409,7 @@ export default function Navbar() {
                         onClick={() =>
                           setProfileOpen(false)
                         }
-                        className="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-[#13251D] hover:text-[#63D69B] transition"
+                        className="flex items-center gap-3 px-4 py-3 text-ink hover:bg-surface-light hover:text-accent transition"
                       >
                         <Edit3 size={18} />
                         Edit Profile
@@ -431,22 +431,22 @@ export default function Navbar() {
 
                       <div className="flex items-center gap-3 mb-4">
 
-                        <div className="w-11 h-11 rounded-xl bg-[#11251B] border border-[#2C5E47] flex items-center justify-center shrink-0">
+                        <div className="w-11 h-11 rounded-xl bg-surface-light border border-border flex items-center justify-center shrink-0">
 
                           <User
                             size={20}
-                            className="text-[#63D69B]"
+                            className="text-accent"
                           />
 
                         </div>
 
                         <div>
 
-                          <p className="font-semibold text-white">
+                          <p className="font-semibold text-ink">
                             Welcome
                           </p>
 
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-ink-muted">
                             Login to your account
                           </p>
 
@@ -459,7 +459,7 @@ export default function Navbar() {
                         onClick={() =>
                           setProfileOpen(false)
                         }
-                        className="flex items-center justify-center w-full rounded-xl bg-[#1F5D43] hover:bg-[#2FA36B] text-white py-3 font-semibold transition"
+                        className="flex items-center justify-center w-full rounded-xl bg-accent hover:bg-accent-cyan text-white py-3 font-semibold transition"
                       >
                         Login
                       </Link>
@@ -469,7 +469,7 @@ export default function Navbar() {
                         onClick={() =>
                           setProfileOpen(false)
                         }
-                        className="flex items-center justify-center w-full mt-2 rounded-xl border border-[#2C5E47] text-[#63D69B] hover:bg-[#11251B] py-3 font-semibold transition"
+                        className="flex items-center justify-center w-full mt-2 rounded-xl border border-border text-ink hover:bg-surface-light py-3 font-semibold transition"
                       >
                         Create Account
                       </Link>
@@ -493,18 +493,18 @@ export default function Navbar() {
                 setProfileOpen(false);
                 handleSearchClose();
               }}
-              className="md:hidden flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#101010] border border-[#1F3A2D] hover:bg-[#13251D] transition-all"
+              className="md:hidden flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#111714] border border-border hover:bg-[#17241D] transition-all"
               aria-label="Toggle menu"
             >
               {open ? (
                 <X
                   size={21}
-                  className="text-white"
+                  className="text-ink"
                 />
               ) : (
                 <Menu
                   size={21}
-                  className="text-white"
+                  className="text-ink"
                 />
               )}
             </button>
@@ -522,7 +522,7 @@ export default function Navbar() {
       {searchOpen && (
         <div
           ref={searchRef}
-          className="absolute top-full left-0 right-0 z-[70] bg-[#080808] border-t border-[#1F3A2D] border-b border-[#1F3A2D] shadow-[0_20px_50px_rgba(0,0,0,.65)]"
+          className="absolute top-full left-0 right-0 z-[70] bg-surface border-t border-b border-border shadow-card"
         >
 
           <div className="container-shell py-3 sm:py-4">
@@ -531,7 +531,7 @@ export default function Navbar() {
 
               <Search
                 size={19}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#63D69B]"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-accent"
               />
 
               <input
@@ -542,13 +542,13 @@ export default function Navbar() {
                   setSearchQuery(e.target.value)
                 }
                 placeholder="Search laptops, mobiles, tablets..."
-                className="w-full bg-[#101010] border border-[#1F3A2D] rounded-xl pl-11 pr-12 py-3 text-sm sm:text-base text-white placeholder:text-gray-600 outline-none focus:border-[#2C5E47]"
+                className="w-full bg-surface-light border border-border rounded-xl pl-11 pr-12 py-3 text-sm sm:text-[16px] text-ink placeholder:text-ink-faint outline-none focus:border-accent"
               />
 
               <button
                 type="button"
                 onClick={handleSearchClose}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#13251D] transition"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-ink-faint hover:text-ink hover:bg-surface-hover transition"
                 aria-label="Close search"
               >
                 <X size={17} />
@@ -559,7 +559,7 @@ export default function Navbar() {
             {/* SEARCH RESULTS */}
 
             {searchQuery.trim() && (
-              <div className="mt-3 max-h-[60vh] sm:max-h-[420px] overflow-y-auto rounded-xl border border-[#1F3A2D] bg-[#0B0B0B]">
+              <div className="mt-3 max-h-[60vh] sm:max-h-[420px] overflow-y-auto rounded-xl border border-border bg-surface">
 
                 {filteredProducts.length > 0 ? (
                   filteredProducts.map((product) => (
@@ -567,27 +567,27 @@ export default function Navbar() {
                       key={product.id}
                       to={`/product/${product.id}`}
                       onClick={handleSearchClose}
-                      className="flex items-center gap-3 p-3 border-b border-[#1F3A2D] last:border-b-0 hover:bg-[#11251B] transition"
+                      className="flex items-center gap-3 p-3 border-b border-border last:border-b-0 hover:bg-surface-light transition"
                     >
 
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover bg-[#101010] shrink-0"
+                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover bg-surface-light shrink-0"
                       />
 
                       <div className="min-w-0 flex-1">
 
-                        <p className="text-[10px] uppercase tracking-wider text-gray-500">
+                        <p className="text-[10px] uppercase tracking-wider text-ink-faint">
                           {product.brand}
                         </p>
 
-                        <h3 className="text-xs sm:text-sm font-semibold text-white truncate">
+                        <h3 className="text-xs sm:text-sm font-semibold text-ink truncate">
                           {product.name}
                         </h3>
 
                         {product.price && (
-                          <p className="text-xs sm:text-sm font-bold text-[#63D69B] mt-1">
+                          <p className="text-xs sm:text-sm font-bold text-accent mt-1">
                             ₹
                             {Number(
                               product.price
@@ -604,14 +604,14 @@ export default function Navbar() {
 
                     <Search
                       size={25}
-                      className="mx-auto text-gray-600 mb-2"
+                      className="mx-auto text-ink-faint mb-2"
                     />
 
-                    <p className="text-sm text-gray-400">
+                    <p className="text-sm text-ink-muted">
                       No products found
                     </p>
 
-                    <p className="text-xs text-gray-600 mt-1">
+                    <p className="text-xs text-ink-faint mt-1">
                       Try another product name or brand.
                     </p>
 
@@ -631,7 +631,7 @@ export default function Navbar() {
       ========================================== */}
 
       {open && (
-        <nav className="md:hidden bg-[#080808] border-t border-[#1F3A2D] backdrop-blur-xl">
+        <nav className="md:hidden bg-[#0B0B0D] border-t border-border backdrop-blur-xl">
 
           <div className="container-shell py-3 sm:py-4 flex flex-col gap-2">
 
@@ -644,8 +644,8 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   `px-4 py-3 rounded-xl font-medium transition-all duration-300 ${
                     isActive
-                      ? "bg-[#1F5D43] text-white"
-                      : "text-gray-300 hover:bg-[#13251D] hover:text-[#63D69B]"
+                      ? "bg-button text-white font-semibold"
+                      : "text-ink-muted hover:bg-[#132119] hover:text-gold-light"
                   }`
                 }
               >
@@ -658,7 +658,7 @@ export default function Navbar() {
             <Link
               to={isLoggedIn ? "/profile" : "/login"}
               onClick={() => setOpen(false)}
-              className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-[#13251D] hover:text-[#63D69B] transition"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl text-ink-muted hover:bg-[#132119] hover:text-gold-light transition"
             >
               <User size={19} />
 
@@ -669,7 +669,7 @@ export default function Navbar() {
               <Link
                 to="/profile/edit"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-[#13251D] hover:text-[#63D69B] transition"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-ink-muted hover:bg-[#132119] hover:text-gold-light transition"
               >
                 <Edit3 size={19} />
                 Edit Profile

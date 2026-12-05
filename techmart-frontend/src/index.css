@@ -11,29 +11,28 @@ html {
 }
 
 body {
-  @apply text-white font-body antialiased;
+  @apply text-ink font-body antialiased;
 
   background:
     radial-gradient(circle at top left,
-      rgba(35, 140, 90, .18),
-      transparent 35%),
+      rgba(44, 203, 127, .20),
+      transparent 38%),
 
     radial-gradient(circle at bottom right,
-      rgba(0, 180, 120, .12),
-      transparent 40%),
+      rgba(212, 175, 55, .14),
+      transparent 42%),
 
     radial-gradient(circle at center,
-      rgba(255,255,255,.02),
+      rgba(255, 255, 255, .02),
       transparent 60%),
 
     linear-gradient(
       135deg,
-      #040404 0%,
-      #090909 20%,
-      #101713 40%,
-      #18251D 60%,
-      #101713 80%,
-      #040404 100%
+      #050706 0%,
+      #0A0E0C 25%,
+      #101D16 50%,
+      #0A0E0C 75%,
+      #050706 100%
     );
 
   background-attachment: fixed;
@@ -46,7 +45,7 @@ body {
 
 ::selection {
   background: #2CCB7F;
-  color: #ffffff;
+  color: #050706;
 }
 
 /* ==========================================
@@ -58,7 +57,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #2CCB7F;
+  outline: 2px solid #D4AF37;
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -85,14 +84,14 @@ select:focus-visible {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0b0b;
+  background: #080B09;
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(
     180deg,
     #2CCB7F,
-    #16794C
+    #D4AF37
   );
   border-radius: 30px;
 }
@@ -100,8 +99,8 @@ select:focus-visible {
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(
     180deg,
-    #35E58F,
-    #20945D
+    #38C17F,
+    #F5D061
   );
 }
 
@@ -118,17 +117,17 @@ select:focus-visible {
 ========================================== */
 
 .bg-surface {
-  background: rgba(20,20,20,.78);
+  background: rgba(16, 20, 18, .86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 .bg-surface-light {
-  background: rgba(30,30,30,.72);
+  background: rgba(24, 31, 27, .82);
 }
 
 .border-border {
-  border-color: rgba(255,255,255,.08);
+  border-color: rgba(42, 163, 107, .24);
 }
 
 /* ==========================================
@@ -138,9 +137,9 @@ select:focus-visible {
 .spec-chip {
   @apply font-mono text-[11px] sm:text-xs tracking-tight rounded px-2 py-1 whitespace-nowrap;
 
-  background: rgba(44,203,127,.08);
-  color: #D6F5E6;
-  border: 1px solid rgba(44,203,127,.25);
+  background: rgba(44, 203, 127, .09);
+  color: #E3F6EC;
+  border: 1px solid rgba(212, 175, 55, .28);
 }
 
 /* ==========================================
@@ -150,41 +149,46 @@ select:focus-visible {
 .btn-primary {
   @apply inline-flex items-center justify-center gap-2 text-white font-semibold rounded-xl px-5 py-2.5 transition-all duration-300;
 
+  border: 1px solid rgba(212, 175, 55, .45);
   background: linear-gradient(
     135deg,
     #16794C,
-    #2CCB7F
+    #2AA36B,
+    #38C17F
   );
 
   box-shadow:
-    0 10px 25px rgba(44,203,127,.25);
+    0 10px 26px rgba(42, 163, 107, .28),
+    0 0 18px rgba(212, 175, 55, .14);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
 
+  border-color: #F5D061;
   background: linear-gradient(
     135deg,
-    #20A665,
-    #39E996
+    #1E8E5A,
+    #38C17F
   );
 
   box-shadow:
-    0 16px 35px rgba(44,203,127,.40);
+    0 14px 34px rgba(42, 163, 107, .40),
+    0 0 24px rgba(212, 175, 55, .24);
 }
 
 .btn-outline {
   @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-medium transition-all duration-300;
 
-  border: 1px solid rgba(44,203,127,.35);
-  color: #E8FFF2;
-  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(212, 175, 55, .48);
+  color: #F5D061;
+  background: rgba(212, 175, 55, .05);
 }
 
 .btn-outline:hover {
-  background: rgba(44,203,127,.12);
-  border-color: #2CCB7F;
-  color: #2CCB7F;
+  background: rgba(42, 163, 107, .16);
+  border-color: #38C17F;
+  color: #F7FBF8;
 }
 
 @keyframes float {

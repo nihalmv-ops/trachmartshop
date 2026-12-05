@@ -23,26 +23,26 @@ export default function Newsletter() {
       <div
         className="
         relative overflow-hidden rounded-3xl
-        border border-[#1F3A2D]
+        border border-border
         bg-gradient-to-br
-        from-[#050505]
-        via-[#0D1713]
-        to-[#10221A]
-        shadow-[0_20px_60px_rgba(0,0,0,.6)]
+        from-[#070A08]
+        via-[#0F1B14]
+        to-[#14261B]
+        shadow-card
         p-8 md:p-12"
       >
 
         {/* Top Glow */}
 
-        <div className="absolute -top-28 -left-24 w-80 h-80 rounded-full bg-[#1D5C42] blur-[120px] opacity-30" />
+        <div className="absolute -top-28 -left-24 w-80 h-80 rounded-full bg-accent blur-[120px] opacity-25" />
 
         {/* Bottom Glow */}
 
-        <div className="absolute -bottom-28 -right-20 w-80 h-80 rounded-full bg-[#0D8C66] blur-[140px] opacity-20" />
+        <div className="absolute -bottom-28 -right-20 w-80 h-80 rounded-full bg-gold blur-[140px] opacity-20" />
 
         {/* Center Glow */}
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(45,140,95,.12),transparent_65%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(42,163,107,.12),transparent_65%)]"></div>
 
         <div className="relative flex flex-col lg:flex-row items-center justify-between gap-8">
 
@@ -50,15 +50,15 @@ export default function Newsletter() {
 
           <div className="max-w-lg">
 
-            <p className="text-[#63D69B] font-semibold uppercase tracking-[4px] text-sm">
+            <p className="text-gold-light font-semibold uppercase tracking-[4px] text-sm">
               Newsletter
             </p>
 
-            <h2 className="mt-3 text-3xl md:text-4xl font-bold text-white">
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold text-ink">
               Never Miss a Deal
             </h2>
 
-            <p className="mt-4 text-gray-400 leading-7">
+            <p className="mt-4 text-ink-muted leading-7">
               Subscribe to receive exclusive offers, price-drop alerts,
               premium laptops, flagship smartphones, and members-only
               discounts directly in your inbox.
@@ -82,15 +82,15 @@ export default function Newsletter() {
               className="
               w-full sm:w-80
               rounded-xl
-              border border-[#2A5E45]
-              bg-[#111111]
-              text-white
-              placeholder:text-gray-500
+              border border-border
+              bg-[#090D0B]
+              text-ink
+              placeholder:text-ink-faint
               px-5 py-3
               outline-none
-              focus:border-[#63D69B]
+              focus:border-gold
               focus:ring-2
-              focus:ring-[#2FA36B]/30
+              focus:ring-gold/25
               transition-all"
             />
 
@@ -102,13 +102,15 @@ export default function Newsletter() {
               justify-center
               gap-2
               rounded-xl
-              bg-[#1F5D43]
+              bg-button
+              border border-gold/45
               px-6
               py-3
               font-semibold
               text-white
-              shadow-lg
-              hover:bg-[#2E8A60]
+              shadow-glow
+              hover:border-gold-light
+              hover:brightness-110
               hover:scale-105
               transition-all
               duration-300"
@@ -127,11 +129,11 @@ export default function Newsletter() {
             relative
             mt-6
             rounded-xl
-            border border-[#2A5E45]
-            bg-[#11251B]
+            border border-gold/35
+            bg-[#101C15]
             px-4
             py-3
-            text-[#63D69B]
+            text-gold-light
             font-medium"
           >
             ✅ Thank you for subscribing! We'll notify you about our latest deals.

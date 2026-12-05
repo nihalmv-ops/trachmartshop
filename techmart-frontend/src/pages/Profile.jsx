@@ -29,18 +29,18 @@ export default function Profile() {
     return (
       <div className="container-shell py-24 text-center">
 
-        <div className="w-20 h-20 mx-auto rounded-2xl bg-[#11251B] border border-[#2C5E47] flex items-center justify-center">
+        <div className="w-20 h-20 mx-auto rounded-2xl bg-surface-light border border-border flex items-center justify-center shadow-card">
           <User
             size={34}
-            className="text-[#63D69B]"
+            className="text-accent"
           />
         </div>
 
-        <h1 className="mt-6 font-display text-3xl font-bold text-white">
+        <h1 className="mt-6 font-display text-3xl font-bold text-ink">
           Login Required
         </h1>
 
-        <p className="mt-3 text-gray-400">
+        <p className="mt-3 text-ink-muted">
           Please login to view your profile.
         </p>
 
@@ -112,15 +112,15 @@ export default function Profile() {
 
       <div className="mb-10">
 
-        <p className="text-[#63D69B] uppercase tracking-[4px] text-sm font-semibold">
+        <p className="text-accent uppercase tracking-[4px] text-sm font-semibold">
           My Account
         </p>
 
-        <h1 className="mt-2 font-display text-4xl md:text-5xl font-bold text-white">
+        <h1 className="mt-2 font-display text-4xl md:text-5xl font-bold text-ink">
           Profile
         </h1>
 
-        <p className="mt-3 text-gray-400">
+        <p className="mt-3 text-ink-muted">
           Manage your account and personal information.
         </p>
 
@@ -130,11 +130,11 @@ export default function Profile() {
 
       <div className="max-w-4xl">
 
-        <div className="relative overflow-hidden rounded-3xl bg-[#0B0B0B] border border-[#1F3A2D] shadow-[0_20px_60px_rgba(0,0,0,.45)]">
+        <div className="relative overflow-hidden rounded-3xl bg-surface border border-border shadow-card">
 
-          {/* Green glow */}
+          {/* Powder blue glow */}
 
-          <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-[#1F5D43] blur-[120px] opacity-20" />
+          <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-accent-dim blur-[120px] opacity-35" />
 
           <div className="relative p-6 md:p-10">
 
@@ -148,7 +148,7 @@ export default function Profile() {
 
                 <div className="relative shrink-0">
 
-                  <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden bg-[#11251B] border-2 border-[#2C5E47] shadow-[0_0_30px_rgba(99,214,155,.12)]">
+                  <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden bg-surface-light border-2 border-border shadow-sm">
 
                     {user.profileImage ? (
                       <img
@@ -160,7 +160,7 @@ export default function Profile() {
                       <div className="w-full h-full flex items-center justify-center">
                         <User
                           size={52}
-                          className="text-[#63D69B]"
+                          className="text-accent"
                         />
                       </div>
                     )}
@@ -178,7 +178,7 @@ export default function Profile() {
                       onClick={() =>
                         fileInputRef.current?.click()
                       }
-                      className="w-10 h-10 rounded-full bg-[#1F5D43] border-2 border-[#0B0B0B] text-white flex items-center justify-center hover:bg-[#2FA36B] transition-all shadow-lg"
+                      className="w-10 h-10 rounded-full bg-accent border-2 border-surface text-white flex items-center justify-center hover:bg-accent-cyan transition-all shadow-lg"
                       aria-label="Change profile photo"
                     >
                       <Camera size={18} />
@@ -190,7 +190,7 @@ export default function Profile() {
                       <button
                         type="button"
                         onClick={handleRemoveImage}
-                        className="w-10 h-10 rounded-full bg-[#101010] border-2 border-[#0B0B0B] text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-lg"
+                        className="w-10 h-10 rounded-full bg-surface-light border-2 border-surface text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-lg"
                         aria-label="Remove profile photo"
                       >
                         <Trash2 size={17} />
@@ -215,19 +215,19 @@ export default function Profile() {
 
                 <div>
 
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">
                     {user.name}
                   </h2>
 
-                  <p className="mt-2 text-gray-400">
+                  <p className="mt-2 text-ink-muted">
                     {user.email}
                   </p>
 
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#11251B] border border-[#1F3A2D] px-3 py-1.5">
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-surface-light border border-border px-3 py-1.5">
 
-                    <span className="w-2 h-2 rounded-full bg-[#63D69B]" />
+                    <span className="w-2 h-2 rounded-full bg-accent-cyan" />
 
-                    <span className="text-xs text-[#63D69B] font-medium">
+                    <span className="text-xs text-ink font-medium">
                       Active Account
                     </span>
 
@@ -243,7 +243,7 @@ export default function Profile() {
 
                 <Link
                   to="/profile/edit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F5D43] hover:bg-[#2FA36B] text-white px-5 py-3 font-semibold transition-all shadow-lg"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-button border border-gold/45 hover:brightness-110 text-white px-5 py-3 font-semibold transition-all shadow-sm"
                 >
                   <Edit3 size={18} />
                   Edit Profile
@@ -252,7 +252,7 @@ export default function Profile() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-red-500/5 text-red-400 hover:bg-red-500 hover:text-white px-5 py-3 font-semibold transition-all"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-red-500/5 text-red-500 hover:bg-red-500 hover:text-white px-5 py-3 font-semibold transition-all"
                 >
                   <LogOut size={18} />
                   Logout
@@ -264,7 +264,7 @@ export default function Profile() {
 
             {/* Divider */}
 
-            <div className="my-8 border-t border-[#1F3A2D]" />
+            <div className="my-8 border-t border-border" />
 
             {/* Account stats */}
 
@@ -274,31 +274,31 @@ export default function Profile() {
 
               <Link
                 to="/wishlist"
-                className="group rounded-2xl bg-[#101010] border border-[#1F3A2D] p-5 hover:border-[#2C5E47] hover:bg-[#11251B] transition-all"
+                className="group rounded-2xl bg-surface-light border border-border p-5 hover:border-accent hover:bg-surface-hover transition-all"
               >
 
                 <div className="flex items-center justify-between">
 
-                  <div className="w-11 h-11 rounded-xl bg-[#11251B] border border-[#2C5E47] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center">
 
                     <Heart
                       size={21}
-                      className="text-[#63D69B]"
+                      className="text-accent"
                     />
 
                   </div>
 
-                  <span className="text-2xl font-bold text-white">
+                  <span className="text-2xl font-bold text-ink">
                     {wishlistCount}
                   </span>
 
                 </div>
 
-                <h3 className="mt-4 font-semibold text-white">
+                <h3 className="mt-4 font-semibold text-ink">
                   Wishlist
                 </h3>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-ink-muted">
                   Your saved products
                 </p>
 
@@ -308,31 +308,31 @@ export default function Profile() {
 
               <Link
                 to="/orders"
-                className="group rounded-2xl bg-[#101010] border border-[#1F3A2D] p-5 hover:border-[#2C5E47] hover:bg-[#11251B] transition-all"
+                className="group rounded-2xl bg-surface-light border border-border p-5 hover:border-accent hover:bg-surface-hover transition-all"
               >
 
                 <div className="flex items-center justify-between">
 
-                  <div className="w-11 h-11 rounded-xl bg-[#11251B] border border-[#2C5E47] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center">
 
                     <Package
                       size={21}
-                      className="text-[#63D69B]"
+                      className="text-accent"
                     />
 
                   </div>
 
-                  <span className="text-[#63D69B] text-sm font-semibold">
+                  <span className="text-accent text-sm font-semibold">
                     View
                   </span>
 
                 </div>
 
-                <h3 className="mt-4 font-semibold text-white">
+                <h3 className="mt-4 font-semibold text-ink">
                   Order History
                 </h3>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-ink-muted">
                   View your previous orders
                 </p>
 
@@ -342,7 +342,7 @@ export default function Profile() {
 
             {/* Change photo hint */}
 
-            <p className="mt-6 text-xs text-gray-600">
+            <p className="mt-6 text-xs text-ink-faint">
               Profile photo: JPG, PNG or WEBP · Maximum 2MB
             </p>
 

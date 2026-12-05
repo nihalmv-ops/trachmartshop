@@ -29,28 +29,28 @@ export default function Wishlist() {
 
         <div className="min-w-0">
 
-          <p className="text-[#63D69B] uppercase tracking-[3px] sm:tracking-[4px] text-xs sm:text-sm font-semibold">
+          <p className="text-accent uppercase tracking-[3px] sm:tracking-[4px] text-xs sm:text-sm font-semibold">
             Your Collection
           </p>
 
-          <h1 className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+          <h1 className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-bold text-ink leading-tight">
             My Wishlist
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base text-gray-400 max-w-xl">
+          <p className="mt-3 text-sm sm:text-[16px] text-ink-muted max-w-xl">
             Save your favourite products and find them anytime.
           </p>
 
         </div>
 
         {items.length > 0 && (
-          <div className="self-start md:self-auto shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#101010] border border-[#1F3A2D]">
+          <div className="self-start md:self-auto shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-surface border border-border shadow-sm">
 
-            <span className="text-gray-300 font-semibold">
+            <span className="text-ink font-semibold">
               {items.length}
             </span>
 
-            <span className="ml-1 text-sm text-gray-500">
+            <span className="ml-1 text-sm text-ink-faint">
               {items.length === 1
                 ? "Saved Product"
                 : "Saved Products"}
@@ -70,24 +70,24 @@ export default function Wishlist() {
 
           <div className="relative mx-auto w-24 h-24 sm:w-28 sm:h-28">
 
-            <div className="absolute inset-0 rounded-full bg-[#1F5D43] blur-3xl opacity-20" />
+            <div className="absolute inset-0 rounded-full bg-accent-dim blur-3xl opacity-45" />
 
-            <div className="relative w-full h-full rounded-full bg-[#11251B] border border-[#2C5E47] flex items-center justify-center">
+            <div className="relative w-full h-full rounded-full bg-surface-light border border-border flex items-center justify-center shadow-card">
 
               <Heart
                 size={42}
-                className="sm:w-12 sm:h-12 text-[#63D69B]"
+                className="sm:w-12 sm:h-12 text-accent"
               />
 
             </div>
 
           </div>
 
-          <h2 className="mt-7 sm:mt-8 font-display text-2xl sm:text-3xl font-bold text-white">
+          <h2 className="mt-7 sm:mt-8 font-display text-2xl sm:text-3xl font-bold text-ink">
             Your Wishlist is Empty
           </h2>
 
-          <p className="mt-3 text-sm sm:text-base text-gray-400 max-w-md mx-auto leading-6">
+          <p className="mt-3 text-sm sm:text-[16px] text-ink-muted max-w-md mx-auto leading-6">
             You haven't saved any products yet. Explore our collection and
             add your favourite laptops and mobiles to your wishlist.
           </p>
@@ -132,12 +132,12 @@ export default function Wishlist() {
                 rounded-2xl
                 sm:rounded-3xl
                 overflow-hidden
-                bg-[#0B0B0B]
-                border border-[#1F3A2D]
-                hover:border-[#2C5E47]
+                bg-surface
+                border border-border
+                hover:border-accent
                 transition-all
                 duration-300
-                shadow-[0_15px_40px_rgba(0,0,0,.25)]
+                shadow-card
               "
             >
 
@@ -147,7 +147,7 @@ export default function Wishlist() {
 
               <Link to={`/product/${product.id}`}>
 
-                <div className="relative aspect-square overflow-hidden bg-[#101010]">
+                <div className="relative aspect-square overflow-hidden bg-surface-light">
 
                   <img
                     src={product.image}
@@ -177,9 +177,9 @@ export default function Wishlist() {
                       sm:w-10
                       sm:h-10
                       rounded-full
-                      bg-[#050505]/80
+                      bg-surface/90
                       backdrop-blur-md
-                      border border-[#2C5E47]
+                      border border-border
                       flex
                       items-center
                       justify-center
@@ -204,7 +204,7 @@ export default function Wishlist() {
 
                 {/* Brand */}
 
-                <p className="text-[10px] sm:text-xs uppercase tracking-widest text-gray-500 truncate">
+                <p className="text-[10px] sm:text-xs uppercase tracking-widest text-ink-muted truncate">
                   {product.brand || "Product"}
                 </p>
 
@@ -218,12 +218,12 @@ export default function Wishlist() {
                       sm:mt-2
                       font-display
                       font-semibold
-                      text-base
+                      text-[16px]
                       sm:text-lg
-                      text-white
+                      text-ink
                       leading-snug
                       line-clamp-2
-                      hover:text-[#63D69B]
+                      hover:text-accent
                       transition
                     "
                   >
@@ -239,16 +239,16 @@ export default function Wishlist() {
                 {product.rating && (
                   <div className="flex items-center gap-1.5 sm:gap-2 mt-2.5 sm:mt-3">
 
-                    <span className="text-yellow-400 text-sm">
+                    <span className="text-[#F5D061] text-sm">
                       ★
                     </span>
 
-                    <span className="text-xs sm:text-sm text-gray-300">
+                    <span className="text-xs sm:text-sm text-ink font-medium">
                       {product.rating}
                     </span>
 
                     {product.reviews && (
-                      <span className="text-[10px] sm:text-xs text-gray-600 truncate">
+                      <span className="text-[10px] sm:text-xs text-ink-faint truncate">
                         ({product.reviews})
                       </span>
                     )}
@@ -264,19 +264,19 @@ export default function Wishlist() {
                   <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
 
                     {product.specs.ram && (
-                      <span className="max-w-full px-2 sm:px-2.5 py-1 rounded-lg bg-[#11251B] border border-[#1F3A2D] text-[10px] sm:text-xs text-gray-400 truncate">
+                      <span className="max-w-full px-2 sm:px-2.5 py-1 rounded-lg bg-surface-light border border-border text-[10px] sm:text-xs text-ink-muted truncate">
                         {product.specs.ram}
                       </span>
                     )}
 
                     {product.specs.storage && (
-                      <span className="max-w-full px-2 sm:px-2.5 py-1 rounded-lg bg-[#11251B] border border-[#1F3A2D] text-[10px] sm:text-xs text-gray-400 truncate">
+                      <span className="max-w-full px-2 sm:px-2.5 py-1 rounded-lg bg-surface-light border border-border text-[10px] sm:text-xs text-ink-muted truncate">
                         {product.specs.storage}
                       </span>
                     )}
 
                     {product.specs.battery && (
-                      <span className="max-w-full px-2 sm:px-2.5 py-1 rounded-lg bg-[#11251B] border border-[#1F3A2D] text-[10px] sm:text-xs text-gray-400 truncate">
+                      <span className="max-w-full px-2 sm:px-2.5 py-1 rounded-lg bg-surface-light border border-border text-[10px] sm:text-xs text-ink-muted truncate">
                         {product.specs.battery}
                       </span>
                     )}
@@ -290,12 +290,12 @@ export default function Wishlist() {
 
                 <div className="mt-4 sm:mt-5 flex flex-wrap items-baseline gap-1.5 sm:gap-2">
 
-                  <span className="font-display text-xl sm:text-2xl font-bold text-[#63D69B]">
+                  <span className="font-display text-xl sm:text-2xl font-bold text-ink">
                     {formatINR(product.price)}
                   </span>
 
                   {product.oldPrice && (
-                    <span className="text-xs sm:text-sm text-gray-600 line-through">
+                    <span className="text-xs sm:text-sm text-ink-faint line-through">
                       {formatINR(product.oldPrice)}
                     </span>
                   )}
@@ -322,8 +322,9 @@ export default function Wishlist() {
                       gap-1.5
                       sm:gap-2
                       rounded-xl
-                      bg-[#1F5D43]
-                      hover:bg-[#2FA36B]
+                      bg-button
+                      border border-gold/45
+                      hover:brightness-110
                       text-white
                       px-2.5
                       sm:px-4

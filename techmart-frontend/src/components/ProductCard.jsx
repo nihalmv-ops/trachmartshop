@@ -4,6 +4,7 @@ import {
   ShoppingCart,
   Heart,
   GitCompare,
+  Play,
 } from "lucide-react";
 
 import RatingStars from "./RatingStars";
@@ -183,11 +184,32 @@ export default function ProductCard({
         overflow-hidden
         flex
         flex-col
+        shadow-card
         transition-all
         duration-300
-        hover:border-accent/50
+        hover:-translate-y-1
+        hover:border-gold/60
+        hover:shadow-glow
       "
     >
+      {/* Ambient emerald + gold top glow */}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute
+          inset-x-0
+          top-0
+          h-28
+          bg-[radial-gradient(ellipse_at_top,rgba(42,163,107,0.18),transparent_65%)]
+          opacity-60
+          group-hover:opacity-100
+          transition-opacity
+          duration-300
+          z-[1]
+        "
+      />
+
       {/* =========================================
           PRODUCT IMAGE / VIDEO
       ========================================== */}
@@ -275,6 +297,67 @@ export default function ProductCard({
         />
 
         {/* =====================================
+            SUBTLE MEDIA VIGNETTE & VIDEO CUE
+        ====================================== */}
+
+        <div
+          aria-hidden="true"
+          className="
+            pointer-events-none
+            absolute
+            inset-x-0
+            bottom-0
+            h-20
+            bg-gradient-to-t
+            from-surface/65
+            via-surface/10
+            to-transparent
+            z-[6]
+          "
+        />
+
+        {product.video && (
+          <div
+            className="
+              pointer-events-none
+              absolute
+              bottom-2.5
+              left-2.5
+              sm:bottom-3
+              sm:left-3
+              z-20
+              inline-flex
+              items-center
+              gap-1.5
+              rounded-full
+              bg-surface/90
+              backdrop-blur-md
+              border
+              border-border
+              px-2.5
+              py-1
+              text-[10px]
+              font-mono
+              font-medium
+              text-ink
+              shadow-sm
+            "
+          >
+            {activeVideo === product.id ? (
+              <>
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-pulse" />
+                <span>PLAYING</span>
+              </>
+            ) : (
+              <>
+                <Play size={10} className="fill-current" />
+                <span>PREVIEW</span>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* =====================================
             DISCOUNT / NEW
         ====================================== */}
 
@@ -295,16 +378,18 @@ export default function ProductCard({
           {discount > 0 && (
             <span
               className="
-                bg-sale
-                text-base
+                bg-gold
+                text-[#060807]
                 text-[10px]
                 sm:text-[11px]
                 font-bold
                 font-mono
-                px-1.5
-                sm:px-2
-                py-1
-                rounded
+                tracking-wide
+                px-2
+                sm:px-2.5
+                py-0.5
+                rounded-full
+                shadow-sm
               "
             >
               -{discount}%
@@ -315,14 +400,18 @@ export default function ProductCard({
             <span
               className="
                 bg-accent
-                text-base
+                text-white
+                border
+                border-gold/40
                 text-[10px]
                 sm:text-[11px]
                 font-bold
-                px-1.5
-                sm:px-2
-                py-1
-                rounded
+                tracking-wider
+                px-2
+                sm:px-2.5
+                py-0.5
+                rounded-full
+                shadow-sm
               "
             >
               NEW
@@ -366,10 +455,11 @@ export default function ProductCard({
             border
             transition-all
             duration-300
+            hover:scale-110
             ${
               isWishlisted
-                ? "bg-red-500 border-red-500 text-white"
-                : "bg-black/60 border-white/20 text-white hover:bg-red-500 hover:border-red-500"
+                ? "bg-red-500 border-red-500 text-white shadow-sm"
+                : "bg-black/65 border-border text-ink hover:bg-red-500 hover:border-red-500 hover:text-white"
             }
           `}
         >
@@ -408,10 +498,11 @@ export default function ProductCard({
           className="
             text-[10px]
             sm:text-xs
-            text-gray-400
+            text-gold-light
             uppercase
-            tracking-wide
+            tracking-[0.14em]
             font-mono
+            font-medium
             truncate
           "
         >
@@ -439,14 +530,15 @@ export default function ProductCard({
             className="
               font-display
               font-semibold
-              !text-white
+              text-ink
               leading-snug
-              hover:!text-[#63D69B]
+              group-hover:text-accent-cyan
               transition-colors
+              duration-200
               break-words
               line-clamp-2
               text-sm
-              sm:text-base
+              sm:text-[16px]
               cursor-pointer
             "
           >
@@ -488,6 +580,8 @@ export default function ProductCard({
           className="
             mt-auto
             pt-3
+            border-t
+            border-border
             flex
             flex-col
             min-[400px]:flex-row
@@ -507,9 +601,9 @@ export default function ProductCard({
                 className="
                   font-display
                   font-bold
-                  text-base
+                  text-[16px]
                   sm:text-lg
-                  !text-white
+                  text-ink
                   whitespace-nowrap
                 "
               >
@@ -523,7 +617,7 @@ export default function ProductCard({
                   block
                   text-[10px]
                   sm:text-xs
-                  text-gray-500
+                  text-ink-faint
                   line-through
                   font-mono
                   truncate
@@ -572,16 +666,17 @@ export default function ProductCard({
               }
               className={`
                 shrink-0
-                rounded-lg
+                rounded-xl
                 p-2
                 sm:p-2.5
                 border
                 transition-all
                 duration-200
+                active:scale-95
                 ${
                   isInCompare(product.id)
-                    ? "bg-accent text-base border-accent"
-                    : "bg-accent/10 text-accent border-accent/30 hover:bg-accent hover:text-base"
+                    ? "bg-gold text-[#060807] border-gold shadow-sm"
+                    : "bg-surface-light text-gold-light border-border hover:bg-gold hover:text-[#060807] hover:border-gold"
                 }
                 ${
                   !isInCompare(product.id) &&
@@ -608,17 +703,18 @@ export default function ProductCard({
               title="Add to cart"
               className="
                 shrink-0
-                rounded-lg
+                rounded-xl
                 p-2
                 sm:p-2.5
-                bg-accent/10
-                hover:bg-accent
-                text-accent
-                hover:text-base
+                bg-button
+                text-white
                 border
-                border-accent/30
-                hover:border-accent
-                transition-colors
+                border-gold/45
+                hover:border-gold-light
+                hover:brightness-110
+                hover:shadow-glow
+                active:scale-95
+                transition-all
                 duration-200
               "
             >

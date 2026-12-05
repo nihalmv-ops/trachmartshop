@@ -18,8 +18,8 @@ export default function RatingStars({
             size={size}
             className={
               index < full
-                ? "fill-[#F6C453] text-[#F6C453]"
-                : "text-[#D6DFD4]"
+                ? "fill-[#F5D061] text-[#F5D061]"
+                : "text-[#28362E]"
             }
           />
         ))}
@@ -28,12 +28,12 @@ export default function RatingStars({
 
       <div className="flex items-center gap-1">
 
-        <span className="text-sm font-semibold text-[#243224]">
+        <span className="text-sm font-semibold text-ink">
           {rating.toFixed(1)}
         </span>
 
         {reviews != null && (
-          <span className="text-sm text-[#7A847A]">
+          <span className="text-xs sm:text-sm text-ink-muted">
             ({reviews} Reviews)
           </span>
         )}
